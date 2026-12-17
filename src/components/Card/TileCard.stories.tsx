@@ -28,3 +28,19 @@ export const Clickable = meta.story({
 });
 
 export const Disabled = meta.story({ args: { onClick: fn(), disabled: true } });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Outlined · Plain × Horizontal · Vertical × Default · Hover · Disabled) */
+export const AllStates = meta.story({
+  decorators: [(Story) => <div style={{ width: 'auto' }}><Story /></div>],
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 248px)', gap: '40px 40px' }}>
+      {(['outlined', 'plain'] as const).flatMap((v) =>
+        (['horizontal', 'vertical'] as const).flatMap((l) => [
+          <TileCard key={v + l + 1} {...args} variant={v} layout={l} trailingIcon onClick={() => {}} />,
+          <TileCard key={v + l + 2} {...args} variant={v} layout={l} trailingIcon onClick={() => {}} className="is-hover" />,
+          <TileCard key={v + l + 3} {...args} variant={v} layout={l} trailingIcon disabled />,
+        ]),
+      )}
+    </div>
+  ),
+});

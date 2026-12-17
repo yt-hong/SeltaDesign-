@@ -9,7 +9,7 @@
 .field__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
 .field__supporting { display: flex; align-items: center; gap: var(--spacing-4); color: var(--color-label-assistive); }
 .field--error .field__supporting { color: var(--color-status-negative); }
-.field--disabled .field__label { color: var(--color-label-disabled); }
+.field--disabled :is(.field__label, .field__supporting) { color: var(--field-label-disabled); }
 .field__supporting-icon { display: inline-flex; width: 12px; height: 12px; }
 .field__supporting-icon > * { width: 100%; height: 100%; }
 

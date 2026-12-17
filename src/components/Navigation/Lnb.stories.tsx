@@ -29,7 +29,7 @@ const menu = (expanded: boolean) =>
 const meta = preview.meta({
   title: 'Components/Navigation/LNB',
   component: Lnb,
-  args: { children: menu(true), brand: <span className="text-md-bold">iVigilance Square</span>, footer: <span className="text-2xs-regular">SELTA SQUARE</span> },
+  args: { children: menu(true), onExpandedChange: () => {}, brandIcon: <img src="./favicon.svg" alt="" />, brand: <span className="text-md-semibold">iVigilance Square</span>, footer: <span className="text-2xs-regular">SELTA SQUARE</span> },
   decorators: [(Story) => <div style={{ height: 560 }}><Story /></div>],
 });
 

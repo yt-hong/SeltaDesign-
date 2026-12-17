@@ -16,9 +16,13 @@
 }
 .sidebar-item { width: 100%; }
 .sidebar-item--l1 { height: 40px; padding: var(--spacing-8); }
-.sidebar-item--l2 { height: 36px; padding: 0 var(--spacing-8) 0 var(--spacing-36); color: var(--color-label-alternative); }
+.sidebar-item--l2 { position: relative; width: calc(100% - var(--spacing-36)); height: 36px; margin-left: var(--spacing-36); padding: var(--spacing-8); color: var(--color-label-alternative); }
+.sidebar-item--l2 .sidebar-item__icon { width: 16px; height: 16px; }
+/* Figma: 선택된 하위 메뉴 왼쪽의 세로 막대(Active Indicator) */
+.sidebar-item--l2.sidebar-item--selected::before { content: ''; position: absolute; left: -19.5px; top: 8px; width: 3px; height: 20px; border-radius: 1.5px; background: var(--color-brand-primary-normal); }
 .sidebar-icon-item { justify-content: center; width: 40px; height: 40px; padding: 0; }
 .sidebar-item:hover:not(:disabled),
+.sidebar-item.is-hover,
 .sidebar-icon-item:hover:not(:disabled) { background: var(--color-interaction-hover); }
 .sidebar-item--selected,
 .sidebar-item--selected:hover:not(:disabled) { background: var(--color-brand-primary-normal); color: var(--color-label-inverse); }
@@ -33,7 +37,7 @@
 /* ---------- Sidebar Tree v1.2 ---------- */
 .sidebar-tree { display: flex; flex-direction: column; gap: var(--spacing-4); }
 .sidebar-tree__items { position: relative; display: flex; flex-direction: column; }
-.sidebar-tree__items::before { content: ''; position: absolute; top: 0; bottom: 0; left: 20px; width: 1px; background: var(--color-line-neutral); }
+.sidebar-tree__items::before { content: ''; position: absolute; top: 0; bottom: 4px; left: 17.5px; width: 1px; background: var(--color-line-neutral); }
 
 /* ---------- Section Label · Flyout ---------- */
 .sidebar-section-label { padding: var(--spacing-4); color: var(--color-label-light); }
@@ -48,7 +52,8 @@
 }
 .sidebar-flyout__title { padding: var(--spacing-8) var(--spacing-8) var(--spacing-4); color: var(--color-label-strong); }
 .sidebar-flyout__items { display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-4) var(--spacing-8) var(--spacing-8); }
-.sidebar-flyout .sidebar-item--l2 { padding-left: var(--spacing-8); }
+.sidebar-flyout .sidebar-item--l2 { width: 100%; margin-left: 0; }
+.sidebar-flyout .sidebar-item--l2.sidebar-item--selected::before { display: none; }
 
 /* ---------- LNB v1.2 ---------- */
 .lnb {
@@ -60,7 +65,7 @@
   border-right: 1px solid var(--color-line-normal);
 }
 .lnb--expanded { width: 256px; }
-.lnb--collapsed { width: 72px; }
+.lnb--collapsed { width: 56px; }
 .lnb__top {
   display: flex;
   align-items: center;
@@ -76,6 +81,11 @@
 .lnb__menu { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-16); }
 .lnb--collapsed .lnb__menu { align-items: center; }
 .lnb__footer { padding: var(--spacing-20) var(--spacing-16); border-top: 1px solid var(--color-line-neutral); }
+.lnb--collapsed .lnb__footer { display: flex; justify-content: center; padding: var(--spacing-16); }
+.lnb--collapsed .lnb__menu { padding: var(--spacing-16) var(--spacing-8); }
+.lnb--collapsed .lnb__brand { flex: none; }
+.lnb__brand-icon { display: inline-flex; width: 24px; height: 24px; flex-shrink: 0; }
+.lnb__brand-icon > * { width: 100%; height: 100%; }
 
 /* ---------- Header v1.2 ---------- */
 .app-header {

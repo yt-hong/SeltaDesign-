@@ -5,7 +5,7 @@ import './Navigation.css';
 
 export interface SidebarItemProps {
   label: ReactNode;
-  /** 앞 아이콘 (24px, level 1만) */
+  /** 앞 아이콘 (level 1은 24px, level 2는 16px) */
   icon?: ReactNode;
   /** 뒤 아이콘 (펼침 › 등) */
   trailing?: ReactNode;
@@ -26,7 +26,7 @@ export interface SidebarItemProps {
 export function SidebarItem({ label, icon, trailing, badge, level = 1, selected = false, disabled = false, href, onClick, className, ...aria }: SidebarItemProps) {
   const body = (
     <>
-      {level === 1 && icon && <span className="sidebar-item__icon">{icon}</span>}
+      {icon && <span className="sidebar-item__icon">{icon}</span>}
       <span className={cx('sidebar-item__label', level === 1 ? 'text-sm-semibold' : 'text-xs-medium')}>{label}</span>
       {badge}
       {trailing && <span className="sidebar-item__trailing">{trailing}</span>}

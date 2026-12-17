@@ -33,3 +33,21 @@ export const Brand = meta.story({
   args: { variant: 'filled', separator: false },
   decorators: [(Story) => <div data-list="brand"><Story /></div>],
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Ghost · Filled · Outlined × Default · Hover · Selected × 구분선 있음 · 없음) */
+export const AllStates = meta.story({
+  decorators: [(Story) => <div style={{ width: 'auto' }}><Story /></div>],
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 480px)', gap: '16px 40px' }}>
+      {(['default', 'hover', 'selected'] as const).flatMap((st) =>
+        [true, false].flatMap((sep) =>
+          (['ghost', 'filled', 'outlined'] as const).map((v) => (
+            <ul key={st + sep + v} style={{ margin: 0, padding: 0 }}>
+              <ListItem {...args} variant={v} separator={sep} selected={st === 'selected'} className={st === 'hover' ? 'is-hover' : undefined} />
+            </ul>
+          )),
+        ),
+      )}
+    </div>
+  ),
+});

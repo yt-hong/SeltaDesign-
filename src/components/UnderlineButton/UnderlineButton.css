@@ -1,3 +1,8 @@
+/* Figma "Underline Button" 변수 모음 (Brand 모드 기본값) */
+:root {
+  --underline-button-label-hover: var(--underline-button-brand-hover);
+  --underline-button-label-disabled: var(--color-label-disabled);
+}
 .underline-button {
   display: inline-flex;
   align-items: center;
@@ -33,8 +38,10 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+.underline-button:hover:not(:disabled),
+.underline-button.is-hover { color: var(--underline-button-label-hover); }
 .underline-button:disabled {
-  color: var(--color-label-disabled);
+  color: var(--underline-button-label-disabled);
   cursor: not-allowed;
 }
 

@@ -17,9 +17,12 @@
 .chip--filled { --chip-bg: var(--color-surface-gray-tone); }
 .chip--outlined.chip--selected { --chip-bg: var(--color-brand-primary-light); box-shadow: inset 0 0 0 1px var(--color-brand-primary-normal); color: var(--color-brand-primary-normal); }
 .chip--filled.chip--selected { --chip-bg: var(--color-brand-primary-normal); color: var(--button-primary-label); }
-.chip:hover:not(.chip--disabled) { --chip-overlay: var(--color-interaction-hover); }
-.chip--disabled { color: var(--color-label-disabled); }
-.chip--outlined.chip--disabled { box-shadow: inset 0 0 0 1px var(--color-line-neutral); }
+.chip:hover:not(.chip--disabled),
+.chip.is-hover:not(.chip--disabled) { --chip-overlay: var(--color-interaction-hover); }
+.chip--disabled,
+.chip--selected.chip--disabled { color: var(--color-label-disabled); }
+.chip--outlined.chip--disabled,
+.chip--outlined.chip--selected.chip--disabled { box-shadow: inset 0 0 0 1px var(--color-line-neutral); }
 .chip--filled.chip--selected.chip--disabled { --chip-bg: var(--color-brand-primary-light); }
 .chip__main,
 .chip__remove {

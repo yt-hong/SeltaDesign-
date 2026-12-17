@@ -47,3 +47,23 @@ export const Disabled = meta.story({
     await expect(canvas.getByRole('button', { name: '검토 중' })).toBeDisabled();
   },
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Default · Hover · Selected · Selected Hover · Disabled · Disabled Selected) */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: '16px 40px', alignItems: 'center' }}>
+      {(['round', 'pill'] as const).flatMap((r) =>
+        (['outlined', 'filled'] as const).flatMap((v) =>
+          (['sm', 'md'] as const).flatMap((s) => [
+            <Chip key={`${r}${v}${s}1`} radius={r} variant={v} size={s} label="검토 중" />,
+            <Chip key={`${r}${v}${s}2`} radius={r} variant={v} size={s} label="검토 중" className="is-hover" />,
+            <Chip key={`${r}${v}${s}3`} radius={r} variant={v} size={s} label="검토 중" selected />,
+            <Chip key={`${r}${v}${s}4`} radius={r} variant={v} size={s} label="검토 중" selected className="is-hover" />,
+            <Chip key={`${r}${v}${s}5`} radius={r} variant={v} size={s} label="검토 중" disabled />,
+            <Chip key={`${r}${v}${s}6`} radius={r} variant={v} size={s} label="검토 중" disabled selected />,
+          ]),
+        ),
+      )}
+    </div>
+  ),
+});

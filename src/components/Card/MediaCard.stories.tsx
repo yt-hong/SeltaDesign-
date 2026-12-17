@@ -41,3 +41,17 @@ export const Disabled = meta.story({
     await expect(canvas.getByRole('button')).toBeDisabled();
   },
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Outlined · Plain × Default · Hover · Disabled) */
+export const AllStates = meta.story({
+  decorators: [(Story) => <div style={{ width: 'auto' }}><Story /></div>],
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 248px)', gap: '40px 40px' }}>
+      {(['outlined', 'plain'] as const).flatMap((v) => [
+        <MediaCard key={v + 1} {...args} variant={v} onClick={() => {}} />,
+        <MediaCard key={v + 2} {...args} variant={v} onClick={() => {}} className="is-hover" />,
+        <MediaCard key={v + 3} {...args} variant={v} disabled />,
+      ])}
+    </div>
+  ),
+});

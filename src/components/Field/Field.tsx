@@ -26,7 +26,7 @@ export interface FieldProps {
   disabled?: boolean;
   /** vertical 라벨 위 · horizontal 라벨 왼쪽 */
   layout?: 'vertical' | 'horizontal';
-  /** horizontal일 때 라벨 너비(px) */
+  /** horizontal일 때 라벨 너비(px). 비우면 글자 길이에 맞춰요(Figma와 같음). 여러 줄을 맞출 때 지정하세요. */
   labelWidth?: number;
   /** 입력 컴포넌트 하나 (TextInput · Select · DatePicker · FileInput 등). id · error · disabled를 이어줘요. */
   children: ReactElement<InjectedProps>;
@@ -43,7 +43,7 @@ export function Field({
   error = false,
   disabled = false,
   layout = 'vertical',
-  labelWidth = 120,
+  labelWidth,
   children,
   className,
 }: FieldProps) {
@@ -63,7 +63,7 @@ export function Field({
   return (
     <div className={cx('field', `field--${layout}`, error && 'field--error', disabled && 'field--disabled', className)}>
       {label && (
-        <div className="field__header" style={layout === 'horizontal' ? { width: labelWidth } : undefined}>
+        <div className="field__header" style={layout === 'horizontal' && labelWidth ? { width: labelWidth } : undefined}>
           <label htmlFor={inputId} className="field__label text-sm-semibold">
             {label}
             {required && <span className="field__required" aria-hidden="true">*</span>}

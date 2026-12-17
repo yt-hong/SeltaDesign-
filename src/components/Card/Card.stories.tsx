@@ -46,3 +46,17 @@ export const SmallWithSeparator = meta.story({
 });
 
 export const BodyOnly = meta.story({ args: { children: <CardBody padding="none">{body}</CardBody> } });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Outlined · Filled × Default · Hover · Selected) */
+export const AllStates = meta.story({
+  decorators: [(Story) => <div style={{ width: 'auto' }}><Story /></div>],
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 360px)', gap: 24 }}>
+      {(['outlined', 'filled'] as const).flatMap((v) => [
+        <Card key={v + 1} variant={v}>{args.children}</Card>,
+        <Card key={v + 2} variant={v} interactive className="is-hover">{args.children}</Card>,
+        <Card key={v + 3} variant={v} interactive selected>{args.children}</Card>,
+      ])}
+    </div>
+  ),
+});

@@ -51,3 +51,33 @@ export const InfoOutlined = meta.story({
     </div>
   ),
 });
+
+const stateColors = ['gray', 'blue', 'green', 'amber', 'red'] as const;
+const infoColors = ['gray', 'blue', 'green', 'amber', 'red', 'brand', 'pink', 'orange', 'indigo', 'purple', 'brown'] as const;
+
+/** Figma Badge/State 세트와 같은 배열 (Pill · Round × Filled · Outlined × sm · md) */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, max-content)', gap: '16px 48px', alignItems: 'center' }}>
+      {(['pill', 'round'] as const).flatMap((r) =>
+        (['filled', 'outlined'] as const).flatMap((v) =>
+          (['sm', 'md'] as const).flatMap((s) => stateColors.map((c) => <Badge key={r + v + s + c} radius={r} variant={v} size={s} color={c}>Badge</Badge>)),
+        ),
+      )}
+    </div>
+  ),
+});
+
+/** Figma Badge/Info 세트와 같은 배열 (Round · Pill × Filled · Outlined × sm · md) */
+export const InfoAllStates = meta.story({
+  name: 'Info · All States',
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, max-content)', gap: '16px 24px', alignItems: 'center' }}>
+      {(['round', 'pill'] as const).flatMap((r) =>
+        (['filled', 'outlined'] as const).flatMap((v) =>
+          (['sm', 'md'] as const).flatMap((s) => infoColors.map((c) => <InfoBadge key={r + v + s + c} radius={r} variant={v} size={s} color={c}>Badge</InfoBadge>)),
+        ),
+      )}
+    </div>
+  ),
+});

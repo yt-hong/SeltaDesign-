@@ -23,12 +23,18 @@
 .media-card--interactive,
 .tile-card--interactive { cursor: pointer; }
 .card--interactive:hover,
+.card--interactive.is-hover,
 .media-card--outlined.media-card--interactive:hover,
-.tile-card--outlined.tile-card--interactive:hover { box-shadow: inset 0 0 0 1px var(--color-line-normal), var(--shadow-xs); }
+.media-card--outlined.media-card--interactive.is-hover,
+.tile-card--outlined.tile-card--interactive:hover,
+.tile-card--outlined.tile-card--interactive.is-hover { box-shadow: inset 0 0 0 1px var(--color-line-normal), var(--shadow-xs); }
 .media-card--plain.media-card--interactive:hover,
-.tile-card--plain.tile-card--interactive:hover { background: linear-gradient(var(--color-interaction-hover), var(--color-interaction-hover)), var(--color-surface-normal); }
+.media-card--plain.media-card--interactive.is-hover,
+.tile-card--plain.tile-card--interactive:hover,
+.tile-card--plain.tile-card--interactive.is-hover { background: linear-gradient(var(--color-interaction-hover), var(--color-interaction-hover)), var(--color-surface-normal); }
 .card--selected,
-.card--selected:hover { box-shadow: inset 0 0 0 1px var(--color-status-active), var(--shadow-xs); }
+.card--selected:hover,
+.card--selected.is-hover { box-shadow: inset 0 0 0 1px var(--color-status-active), var(--shadow-xs); }
 .card:focus-visible,
 .media-card:focus-visible,
 .tile-card:focus-visible { outline: 2px solid var(--color-line-focused); outline-offset: 2px; }
@@ -60,7 +66,6 @@
 .media-card__placeholder { background: var(--color-surface-subtle); }
 .media-card__dim { position: absolute; inset: 0; background: var(--color-background-image-dim); }
 .media-card__cover-badge { position: absolute; top: var(--spacing-12); left: var(--spacing-12); }
-.media-card--disabled .media-card__cover { opacity: 0.5; }
 .media-card__info { display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-16); }
 .media-card__title-row { display: flex; align-items: center; gap: var(--spacing-8); }
 .media-card__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -89,6 +94,10 @@
 .tile-card__title { color: var(--color-label-normal); }
 .tile-card__description { color: var(--color-label-alternative); }
 .tile-card__trailing { flex-shrink: 0; color: var(--color-label-alternative); }
+/* Figma Disabled: 아이콘 자리는 회색, 아이콘·화살표는 비활성 색 */
+.tile-card--disabled .tile-card__icon { background: var(--color-surface-gray-tone); color: var(--color-label-disabled); }
+.tile-card--disabled .tile-card__trailing,
+.media-card--disabled :is(.media-card__trailing, .media-card__description-icon) { color: var(--color-label-disabled); }
 
 /* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
 .media-card__description-icon > .icon { width: 100% !important; height: 100% !important; }

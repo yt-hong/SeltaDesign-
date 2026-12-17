@@ -69,3 +69,17 @@ export const Flyout = meta.story({
     </SidebarFlyout>
   ),
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 (Level 1 · 2 × Default · Hover · Selected · Disabled) */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 240px)', gap: '24px 24px' }}>
+      {([1, 2] as const).flatMap((lv) => [
+          <SidebarItem key={`${lv}d`} level={lv} label="Menu" icon={<Icon name="home-02" />} />,
+          <SidebarItem key={`${lv}h`} level={lv} label="Menu" icon={<Icon name="home-02" />} className="is-hover" />,
+          <SidebarItem key={`${lv}s`} level={lv} label="Menu" icon={<Icon name="home-02" />} selected />,
+          <SidebarItem key={`${lv}x`} level={lv} label="Menu" icon={<Icon name="home-02" />} disabled />,
+      ])}
+    </div>
+  ),
+});

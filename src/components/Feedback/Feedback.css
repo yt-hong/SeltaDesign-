@@ -23,7 +23,7 @@
 .snackbar__description,
 .snackbar__countdown { color: var(--feedback-description); }
 .snackbar__actions { display: flex; align-items: center; gap: var(--spacing-8); margin-left: auto; flex-shrink: 0; }
-.snackbar .underline-button { --underline-button-label: var(--color-label-inverse); }
+.snackbar .underline-button { --underline-button-label: var(--color-label-inverse); --underline-button-label-hover: var(--color-label-inverse-alternative); --underline-button-label-disabled: var(--color-gray-500); }
 
 /* ---------- Notice Banner ---------- */
 .notice-banner {
@@ -51,7 +51,7 @@
   position: absolute;
   z-index: 30;
   width: max-content;
-  max-width: 320px;
+  max-width: 400px;
   border-radius: var(--radius-6);
   background: var(--feedback-bg);
   color: var(--feedback-label);
