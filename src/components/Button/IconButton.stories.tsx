@@ -35,3 +35,20 @@ export const Sizes = meta.story({
     </div>
   ),
 });
+
+/** Figma 컴포넌트 세트와 같은 배열: 종류별 Default · Hover · Pressed · Disabled × 크기 */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 72px)', rowGap: 16, alignItems: 'center' }}>
+      {(['outlined', 'ghost'] as const).flatMap((v) =>
+        (['', 'is-hover', 'is-pressed', 'disabled'] as const).flatMap((st) =>
+          (['2xs', 'xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => (
+            <div key={v + st + s}>
+              <IconButton variant={v} size={s} label="확대" icon={<Icon name="placeholder" />} className={st === 'disabled' ? undefined : st} disabled={st === 'disabled'} />
+            </div>
+          )),
+        ),
+      )}
+    </div>
+  ),
+});

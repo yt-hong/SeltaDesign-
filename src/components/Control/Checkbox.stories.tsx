@@ -47,3 +47,31 @@ export const ReadOnly = meta.story({
     await expect(box).toBeChecked();
   },
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 16px)', gap: '32px 32px' }}>
+      <Checkbox aria-label="기본" />
+      <Checkbox aria-label="hover" className="is-hover" />
+      <Checkbox aria-label="비활성" disabled />
+      <Checkbox aria-label="선택" defaultChecked />
+      <Checkbox aria-label="선택 비활성" defaultChecked disabled />
+      <Checkbox aria-label="일부" indeterminate />
+      <Checkbox aria-label="일부 비활성" indeterminate disabled />
+    </div>
+  ),
+});
+
+export const OptionStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '24px 48px' }}>
+      <Checkbox label="체크박스 옵션" />
+      <Checkbox label="체크박스 옵션" disabled />
+      <Checkbox label="체크박스 옵션" readOnly />
+      <Checkbox label="체크박스 옵션" defaultChecked />
+      <Checkbox label="체크박스 옵션" defaultChecked disabled />
+      <Checkbox label="체크박스 옵션" defaultChecked readOnly />
+    </div>
+  ),
+});

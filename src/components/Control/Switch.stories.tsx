@@ -30,3 +30,15 @@ export const LabelLeft = meta.story({
   args: { label: '이메일 알림', position: 'right', 'aria-label': undefined },
   decorators: [(Story) => <div style={{ width: 320, display: 'grid' }}><Story /></div>],
 });
+
+/** Figma 컴포넌트 세트와 같은 배열: Off · Off 비활성 · On · On 비활성 */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'flex', gap: 32 }}>
+      <Switch aria-label="꺼짐" />
+      <Switch aria-label="꺼짐 비활성" disabled />
+      <Switch aria-label="켜짐" defaultChecked />
+      <Switch aria-label="켜짐 비활성" defaultChecked disabled />
+    </div>
+  ),
+});

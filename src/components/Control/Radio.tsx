@@ -42,5 +42,5 @@ export function Radio({ onChange, label, description, disabled, readOnly, error,
     </span>
   );
   if (!label) return dot;
-  return <ControlOption control={dot} label={label} description={description} disabled={disabled} className={className} />;
+  return <ControlOption control={dot} label={label} description={description} disabled={disabled} readOnly={readOnly} className={className} />;
 }

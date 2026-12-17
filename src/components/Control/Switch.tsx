@@ -43,5 +43,5 @@ export function Switch({ onChange, label, description, position = 'left', disabl
     </span>
   );
   if (!label) return track;
-  return <ControlOption control={track} label={label} description={description} disabled={disabled} position={position} className={className} />;
+  return <ControlOption control={track} label={label} description={description} disabled={disabled} readOnly={readOnly} position={position} className={className} />;
 }

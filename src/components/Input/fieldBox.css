@@ -57,3 +57,7 @@
   color: var(--color-label-alternative);
 }
 .field-box--disabled .field-box__icon { color: var(--field-label-disabled); }
+/* 문서용: hover · focus 모양 고정 */
+.field-box.is-hover:not(.field-box--error):not(.field-box--disabled):not(.field-box--readonly) { box-shadow: inset 0 0 0 1px var(--field-border-hover), var(--shadow-xs); }
+.field-box.is-focused:not(.field-box--error) { box-shadow: inset 0 0 0 1px var(--color-status-active), var(--shadow-field-active); }
+.field-box--error.is-focused { box-shadow: inset 0 0 0 1px var(--color-status-negative), var(--shadow-field-error); }

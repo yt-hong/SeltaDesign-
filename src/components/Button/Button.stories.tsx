@@ -54,3 +54,22 @@ export const Sizes = meta.story({
     await expect(canvas.getByRole('button', { name: 'xl' }).getBoundingClientRect().height).toBe(48);
   },
 });
+
+/** Figma 컴포넌트 세트와 같은 배열: 종류별 Default · Hover · Pressed · Disabled × 크기 */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 140px)', rowGap: 16, alignItems: 'center' }}>
+      {(['primary', 'secondary', 'outlined', 'text'] as const).flatMap((v) =>
+        (['', 'is-hover', 'is-pressed', 'disabled'] as const).flatMap((st) =>
+          (['2xs', 'xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => (
+            <div key={v + st + s}>
+              <Button variant={v} size={s} className={st === 'disabled' ? undefined : st} disabled={st === 'disabled'}>
+                버튼
+              </Button>
+            </div>
+          )),
+        ),
+      )}
+    </div>
+  ),
+});

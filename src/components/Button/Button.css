@@ -102,3 +102,9 @@
 
 /* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
 .btn__icon > .icon { width: 100% !important; height: 100% !important; }
+
+/* 문서용: hover · pressed 모양 고정 */
+.btn.is-hover,
+.icon-btn.is-hover { --btn-overlay: var(--color-interaction-hover); }
+.btn.is-pressed,
+.icon-btn.is-pressed { --btn-overlay: var(--color-interaction-pressed); }

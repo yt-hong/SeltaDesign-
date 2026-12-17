@@ -58,5 +58,5 @@ export function Checkbox({ indeterminate = false, onChange, label, description, 
     </span>
   );
   if (!label) return box;
-  return <ControlOption control={box} label={label} description={description} disabled={disabled} className={className} />;
+  return <ControlOption control={box} label={label} description={description} disabled={disabled} readOnly={readOnly} className={className} />;
 }

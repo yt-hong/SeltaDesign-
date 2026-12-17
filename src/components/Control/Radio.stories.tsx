@@ -33,3 +33,31 @@ export const Group = meta.story({
     await expect(args.onChange).toHaveBeenCalledWith('follow', expect.anything());
   },
 });
+
+/** Figma 컴포넌트 세트와 같은 배열: 위 Unchecked(기본 · hover · disabled), 아래 Checked(기본 · disabled) */
+export const AllStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 16px)', gap: '32px 32px' }}>
+      <Radio aria-label="기본" name="a1" />
+      <Radio aria-label="hover" name="a2" className="is-hover" />
+      <Radio aria-label="비활성" name="a3" disabled />
+      <span />
+      <Radio aria-label="선택" name="a4" defaultChecked />
+      <Radio aria-label="선택 비활성" name="a5" defaultChecked disabled />
+    </div>
+  ),
+});
+
+/** Radio Option: Default · Disabled · Read Only */
+export const OptionStates = meta.story({
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '24px 48px' }}>
+      <Radio name="o1" label="라디오 옵션" />
+      <Radio name="o2" label="라디오 옵션" disabled />
+      <Radio name="o3" label="라디오 옵션" readOnly />
+      <Radio name="o4" label="라디오 옵션" defaultChecked />
+      <Radio name="o5" label="라디오 옵션" defaultChecked disabled />
+      <Radio name="o6" label="라디오 옵션" defaultChecked readOnly />
+    </div>
+  ),
+});

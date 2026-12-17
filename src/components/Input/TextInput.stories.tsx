@@ -58,3 +58,24 @@ export const Sizes = meta.story({
     </div>
   ),
 });
+
+/** Figma 컴포넌트 세트와 같은 배열 (크기별 Empty · Hover · Focused · Filled / Error · Error-Focused · Disabled · Read Only) */
+export const AllStates = meta.story({
+  decorators: [(Story) => <div style={{ width: 'auto' }}><Story /></div>],
+  render: () => (
+    <div style={{ display: 'grid', gap: 40 }}>
+      {(['sm', 'xs', 'md'] as const).map((s) => (
+        <div key={s} style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 320px)', gap: '24px 40px' }}>
+          <TextInput size={s} aria-label="empty" placeholder="입력해 주세요" />
+          <TextInput size={s} aria-label="hover" placeholder="입력해 주세요" className="is-hover" />
+          <TextInput size={s} aria-label="focused" defaultValue="입력해 주세요" className="is-focused" />
+          <TextInput size={s} aria-label="filled" defaultValue="입력해 주세요" />
+          <TextInput size={s} aria-label="error" defaultValue="입력해 주세요" error />
+          <TextInput size={s} aria-label="error focused" defaultValue="입력해 주세요" error className="is-focused" />
+          <TextInput size={s} aria-label="disabled" placeholder="입력해 주세요" disabled />
+          <TextInput size={s} aria-label="read only" defaultValue="입력해 주세요" readOnly />
+        </div>
+      ))}
+    </div>
+  ),
+});
