@@ -1,0 +1,59 @@
+/* 입력 상자 공통 (Text Input · Select · File Input · Date Picker) — Component/field 토큰 */
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--radius-6);
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1px var(--field-border), var(--shadow-xs);
+  color: var(--field-label);
+  transition: box-shadow 0.12s;
+}
+.field-box--xs { min-height: 28px; padding: 0 var(--spacing-4) 0 var(--spacing-8); gap: var(--spacing-4); }
+.field-box--sm { min-height: 32px; padding: 0 var(--spacing-8) 0 var(--spacing-12); }
+.field-box--md { min-height: 36px; padding: 0 var(--spacing-8) 0 var(--spacing-12); }
+.field-box:hover { box-shadow: inset 0 0 0 1px var(--field-border-hover), var(--shadow-xs); }
+.field-box:focus-within,
+.field-box--focused { box-shadow: inset 0 0 0 1px var(--color-status-active), var(--shadow-field-active); }
+.field-box--error,
+.field-box--error:hover { box-shadow: inset 0 0 0 1px var(--color-status-negative), var(--shadow-xs); }
+.field-box--error:focus-within,
+.field-box--error.field-box--focused { box-shadow: inset 0 0 0 1px var(--color-status-negative), var(--shadow-field-error); }
+.field-box--disabled,
+.field-box--readonly,
+.field-box--disabled:hover,
+.field-box--readonly:hover {
+  background: var(--field-bg-disabled);
+  box-shadow: inset 0 0 0 1px var(--field-border-disabled);
+}
+.field-box--disabled { color: var(--field-label-disabled); cursor: not-allowed; }
+.field-box--ghost,
+.field-box--ghost:hover,
+.field-box--ghost:focus-within { background: transparent; box-shadow: none; }
+.field-box--ghost:hover:not(.field-box--disabled),
+.field-box--ghost.field-box--focused { background: var(--color-interaction-hover); }
+
+.field-box__control {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  outline: none;
+}
+.field-box__control::placeholder,
+.field-box__placeholder { color: var(--field-label-placeholder-light); }
+.field-box--disabled .field-box__control::placeholder,
+.field-box--disabled .field-box__placeholder { color: var(--field-label-disabled); }
+.field-box__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-label-alternative);
+}
+.field-box--disabled .field-box__icon { color: var(--field-label-disabled); }

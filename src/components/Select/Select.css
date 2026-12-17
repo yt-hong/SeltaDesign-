@@ -1,0 +1,21 @@
+.select { position: relative; display: inline-block; width: 100%; }
+.select__trigger { cursor: pointer; text-align: left; border: 0; }
+.select__trigger:disabled { cursor: not-allowed; }
+.select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select__lead { width: 16px; height: 16px; }
+.select__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary-normal);
+  color: var(--color-label-inverse);
+}
+.select__menu { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 100%; }
+
+/* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
+.select__lead > .icon { width: 100% !important; height: 100% !important; }

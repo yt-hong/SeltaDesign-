@@ -1,0 +1,32 @@
+.pagination { display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-8) 0; width: 100%; }
+.pagination--separator { border-top: 1px solid var(--color-line-neutral); }
+.pagination__side { flex: 1; min-width: 0; display: flex; align-items: center; }
+.pagination__side--end { justify-content: flex-end; }
+.pagination__total { color: var(--pagination-total-label); }
+.pagination__total strong { margin: 0 var(--spacing-2); color: var(--pagination-total-count); }
+.pagination__rows { display: flex; align-items: center; gap: var(--spacing-8); }
+.pagination__rows .select { width: auto; }
+.pagination__rows .select__menu { top: auto; bottom: calc(100% + 4px); }
+
+.pagination-nav { display: flex; align-items: center; gap: var(--spacing-8); }
+.pagination-nav__pages { display: flex; align-items: center; gap: var(--spacing-4); }
+.pagination-nav__ellipsis { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--pagination-ellipsis); }
+.pagination-nav--compact { gap: var(--spacing-12); }
+.pagination-nav__status { color: var(--pagination-total-label); }
+.pagination-nav__buttons { display: flex; gap: var(--spacing-8); }
+
+.page-button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--spacing-8);
+  border: 0;
+  border-radius: var(--radius-6);
+  background: none;
+  color: var(--pagination-page-label);
+  cursor: pointer;
+}
+.page-button:hover:not(:disabled) { background: var(--pagination-page-bg-hover); }
+.page-button--selected,
+.page-button--selected:hover:not(:disabled) { background: var(--pagination-page-bg-selected); color: var(--pagination-page-label-selected); }
+.page-button:disabled { color: var(--pagination-page-label-disabled); cursor: not-allowed; }
+.page-button:focus-visible { outline: 2px solid var(--color-line-focused); outline-offset: 2px; }

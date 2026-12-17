@@ -1,0 +1,17 @@
+.field { display: flex; width: 100%; }
+.field--vertical { flex-direction: column; gap: var(--spacing-8); }
+.field--horizontal { flex-direction: row; gap: var(--spacing-16); align-items: flex-start; }
+.field__header { display: flex; flex-direction: column; gap: var(--spacing-4); flex-shrink: 0; }
+.field--horizontal .field__header { min-height: 32px; justify-content: center; }
+.field__label { display: inline-flex; gap: var(--spacing-4); color: var(--color-label-normal); }
+.field__required { color: var(--color-status-negative); }
+.field__description { color: var(--color-label-alternative); }
+.field__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.field__supporting { display: flex; align-items: center; gap: var(--spacing-4); color: var(--color-label-assistive); }
+.field--error .field__supporting { color: var(--color-status-negative); }
+.field--disabled .field__label { color: var(--color-label-disabled); }
+.field__supporting-icon { display: inline-flex; width: 12px; height: 12px; }
+.field__supporting-icon > * { width: 100%; height: 100%; }
+
+/* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
+.field__supporting-icon > .icon { width: 100% !important; height: 100% !important; }

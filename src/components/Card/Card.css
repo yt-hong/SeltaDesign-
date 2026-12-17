@@ -1,0 +1,94 @@
+/* ---------- 카드 공통 상자 ---------- */
+.card,
+.media-card,
+.tile-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: var(--radius-12);
+  background: var(--color-surface-normal);
+  color: var(--color-label-normal);
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.card--outlined,
+.media-card--outlined,
+.tile-card--outlined { box-shadow: inset 0 0 0 1px var(--color-line-neutral), var(--shadow-xs); }
+.card--filled { background: var(--color-surface-alternative); }
+.card--interactive,
+.media-card--interactive,
+.tile-card--interactive { cursor: pointer; }
+.card--interactive:hover,
+.media-card--outlined.media-card--interactive:hover,
+.tile-card--outlined.tile-card--interactive:hover { box-shadow: inset 0 0 0 1px var(--color-line-normal), var(--shadow-xs); }
+.media-card--plain.media-card--interactive:hover,
+.tile-card--plain.tile-card--interactive:hover { background: linear-gradient(var(--color-interaction-hover), var(--color-interaction-hover)), var(--color-surface-normal); }
+.card--selected,
+.card--selected:hover { box-shadow: inset 0 0 0 1px var(--color-status-active), var(--shadow-xs); }
+.card:focus-visible,
+.media-card:focus-visible,
+.tile-card:focus-visible { outline: 2px solid var(--color-line-focused); outline-offset: 2px; }
+.media-card--disabled,
+.tile-card--disabled { cursor: not-allowed; }
+.media-card--disabled :is(.media-card__title, .media-card__description),
+.tile-card--disabled :is(.tile-card__title, .tile-card__description) { color: var(--color-label-disabled); }
+
+/* ---------- Card Header · Body ---------- */
+.card-header { display: flex; align-items: flex-start; gap: var(--spacing-12); }
+.card-header--md { padding: var(--spacing-24) var(--spacing-24) var(--spacing-16); }
+.card-header--sm { padding: var(--spacing-16) var(--spacing-16) var(--spacing-12); }
+.card-header--separator { border-bottom: 1px solid var(--color-line-neutral); }
+.card-header__titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.card-header__title-row { display: flex; align-items: center; gap: var(--spacing-8); }
+.card-header__title { color: var(--color-label-normal); }
+.card-header__description { margin: 0; color: var(--color-label-alternative); }
+.card-header__action { display: flex; align-items: center; gap: var(--spacing-8); flex-shrink: 0; }
+.card-body--md { padding: var(--spacing-12) var(--spacing-24) var(--spacing-24); }
+.card-body--sm { padding: var(--spacing-8) var(--spacing-16) var(--spacing-16); }
+.card-header--separator + .card-body--md { padding-top: var(--spacing-24); }
+.card-header--separator + .card-body--sm { padding-top: var(--spacing-16); }
+.card-body--flush { padding: 0; }
+
+/* ---------- Media Card v1.2 ---------- */
+.media-card__cover { position: relative; aspect-ratio: 256 / 132; overflow: hidden; }
+.media-card__cover img,
+.media-card__placeholder { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media-card__placeholder { background: var(--color-surface-subtle); }
+.media-card__dim { position: absolute; inset: 0; background: var(--color-background-image-dim); }
+.media-card__cover-badge { position: absolute; top: var(--spacing-12); left: var(--spacing-12); }
+.media-card--disabled .media-card__cover { opacity: 0.5; }
+.media-card__info { display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-16); }
+.media-card__title-row { display: flex; align-items: center; gap: var(--spacing-8); }
+.media-card__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-card__trailing { margin-left: auto; color: var(--color-label-alternative); }
+.media-card__description { display: flex; align-items: center; gap: var(--spacing-4); color: var(--color-label-alternative); }
+.media-card__description-icon { display: inline-flex; width: 16px; height: 16px; }
+
+/* ---------- Tile Card v1.2 ---------- */
+.tile-card--horizontal { flex-direction: row; align-items: center; gap: var(--spacing-12); padding: var(--spacing-16); }
+.tile-card--vertical { gap: var(--spacing-16); padding: var(--spacing-20); }
+.tile-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-8);
+  background: var(--color-surface-blue-tone);
+  color: var(--color-brand-primary-normal);
+}
+.tile-card__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.tile-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tile-card--vertical .tile-card__text { gap: var(--spacing-4); }
+.tile-card__title-row { display: flex; align-items: center; gap: var(--spacing-8); }
+.tile-card__title { color: var(--color-label-normal); }
+.tile-card__description { color: var(--color-label-alternative); }
+.tile-card__trailing { flex-shrink: 0; color: var(--color-label-alternative); }
+
+/* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
+.media-card__description-icon > .icon { width: 100% !important; height: 100% !important; }

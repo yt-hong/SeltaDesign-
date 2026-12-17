@@ -1,0 +1,16 @@
+.scroll-area { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; outline: none; }
+.scroll-area:hover { scrollbar-color: var(--scroll-thumb-hover) transparent; }
+.scroll-area:focus-visible { outline: 2px solid var(--color-line-focused); outline-offset: 2px; }
+.scroll-area--vertical { overflow-y: auto; overflow-x: hidden; }
+.scroll-area--horizontal { overflow-x: auto; overflow-y: hidden; }
+.scroll-area--both { overflow: auto; }
+/* WebKit: 12px 트랙 안에 4px 손잡이 (가운데) */
+.scroll-area::-webkit-scrollbar { width: 12px; height: 12px; }
+.scroll-area::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 6px;
+  background: var(--scroll-thumb) padding-box;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover) padding-box; }
+.scroll-area--line::-webkit-scrollbar-track { background: linear-gradient(var(--color-line-normal), var(--color-line-normal)) center / 1px 100% no-repeat; }
+.scroll-area--line.scroll-area--horizontal::-webkit-scrollbar-track { background-size: 100% 1px; }

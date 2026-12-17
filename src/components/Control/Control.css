@@ -1,0 +1,130 @@
+/* ---------- 공통 ---------- */
+.control { position: relative; display: inline-flex; flex-shrink: 0; }
+.control__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.control__input:disabled { cursor: not-allowed; }
+.control--readonly .control__input { cursor: default; }
+.control__input:focus-visible + * { outline: 2px solid var(--color-line-focused); outline-offset: 2px; }
+
+/* ---------- Checkbox v1.2 ---------- */
+.checkbox { width: 16px; height: 16px; }
+.checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: var(--radius-4);
+  background: var(--control-bg);
+  box-shadow: inset 0 0 0 1px var(--control-border);
+  color: var(--control-mark);
+}
+.checkbox__check,
+.checkbox__minus { display: none; }
+.control__input:hover:not(:disabled) + .checkbox__box { box-shadow: inset 0 0 0 1px var(--control-border-hover), var(--shadow-xs); }
+.control__input:checked + .checkbox__box,
+.control__input:indeterminate + .checkbox__box { background: var(--control-checked); box-shadow: none; }
+.control__input:checked:not(:indeterminate) + .checkbox__box .checkbox__check { display: block; }
+.control__input:indeterminate + .checkbox__box .checkbox__minus { display: block; }
+.control--error .checkbox__box { box-shadow: inset 0 0 0 1px var(--control-error); }
+.control__input:disabled + .checkbox__box,
+.control--readonly .checkbox__box { background: var(--control-disabled-bg); box-shadow: inset 0 0 0 1px var(--control-disabled-border); }
+.control__input:disabled:is(:checked, :indeterminate) + .checkbox__box,
+.control--readonly .control__input:is(:checked, :indeterminate) + .checkbox__box { background: var(--control-disabled-checked); box-shadow: none; color: var(--color-label-normal); }
+
+/* ---------- Radio v1.2 ---------- */
+.radio { width: 16px; height: 16px; }
+.radio__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--control-bg);
+  box-shadow: inset 0 0 0 1px var(--control-border);
+}
+.radio__circle::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+.control__input:hover:not(:disabled) + .radio__circle { box-shadow: inset 0 0 0 1px var(--control-border-hover), var(--shadow-xs); }
+.control__input:checked + .radio__circle { box-shadow: inset 0 0 0 1px var(--control-checked); }
+.control__input:checked + .radio__circle::after { background: var(--control-checked); }
+.control--error .radio__circle { box-shadow: inset 0 0 0 1px var(--control-error); }
+.control__input:disabled + .radio__circle,
+.control--readonly .radio__circle { background: var(--control-disabled-bg); box-shadow: inset 0 0 0 1px var(--control-disabled-border); }
+.control__input:disabled:checked + .radio__circle::after,
+.control--readonly .control__input:checked + .radio__circle::after { background: var(--control-disabled-checked); }
+
+/* ---------- Switch v1.2 ---------- */
+.switch { width: 36px; height: 20px; }
+.switch__track {
+  display: flex;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--control-track-off);
+  transition: background 0.15s;
+}
+.switch__handle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--control-mark);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s;
+}
+.control__input:checked + .switch__track { background: var(--control-checked); }
+.control__input:checked + .switch__track .switch__handle { transform: translateX(16px); }
+.control__input:disabled + .switch__track,
+.control--readonly .switch__track { background: var(--control-disabled-bg); }
+.control__input:disabled:checked + .switch__track,
+.control--readonly .control__input:checked + .switch__track { background: var(--control-disabled-checked); }
+.control__input:disabled + .switch__track .switch__handle,
+.control--readonly .switch__handle { box-shadow: none; }
+
+/* ---------- Option (라벨 묶음) ---------- */
+.control-option { display: inline-flex; align-items: flex-start; gap: var(--spacing-8); cursor: pointer; }
+.control-option--right { flex-direction: row-reverse; justify-content: space-between; }
+.control-option--disabled { cursor: not-allowed; }
+.control-option__control { display: flex; align-items: center; min-height: 20px; }
+.control-option__content { display: flex; flex-direction: column; gap: var(--spacing-4); min-width: 0; }
+.control-option__label { color: var(--color-label-normal); }
+.control-option__description { color: var(--color-label-alternative); }
+.control-option--disabled .control-option__label,
+.control-option--disabled .control-option__description,
+.radio-card--disabled .control-option__label,
+.radio-card--disabled .control-option__description { color: var(--color-label-disabled); }
+
+/* ---------- Radio Card v1.2 ---------- */
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-6);
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1px var(--field-border);
+}
+.radio-card:hover:not(.radio-card--disabled) { box-shadow: inset 0 0 0 1px var(--field-border-hover); }
+.radio-card:has(.control__input:checked) { box-shadow: inset 0 0 0 1px var(--color-status-active); }
+.radio-card--error,
+.radio-card--error:hover:not(.radio-card--disabled) { box-shadow: inset 0 0 0 1px var(--color-status-negative); }
+.radio-card--disabled { background: var(--field-bg-disabled); box-shadow: inset 0 0 0 1px var(--field-border-disabled); }
+.radio-card__main { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: var(--spacing-12); cursor: pointer; }
+.radio-card--disabled .radio-card__main { cursor: not-allowed; }
+.radio-card__title { display: flex; align-items: center; gap: var(--spacing-8); }
+.radio-card__actions { display: flex; align-items: center; gap: var(--spacing-8); flex-shrink: 0; }

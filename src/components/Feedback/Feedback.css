@@ -1,0 +1,72 @@
+/* ---------- Toast · Snackbar ---------- */
+.toast,
+.snackbar {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 480px;
+  padding: var(--spacing-12);
+  border-radius: var(--radius-8);
+  background: var(--feedback-bg);
+  color: var(--feedback-label);
+  box-shadow: var(--shadow-glass);
+}
+.toast { gap: var(--spacing-8); }
+.snackbar { gap: var(--spacing-12); }
+.feedback__icon { flex-shrink: 0; }
+.feedback--positive .feedback__icon { color: var(--feedback-icon-positive); }
+.feedback--cautionary .feedback__icon { color: var(--feedback-icon-cautionary); }
+.feedback--negative .feedback__icon { color: var(--feedback-icon-negative); }
+.feedback--active .feedback__icon { color: var(--feedback-icon-brand-light); }
+.snackbar__content { display: flex; align-items: flex-start; gap: var(--spacing-8); min-width: 0; }
+.snackbar__text { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.snackbar__description,
+.snackbar__countdown { color: var(--feedback-description); }
+.snackbar__actions { display: flex; align-items: center; gap: var(--spacing-8); margin-left: auto; flex-shrink: 0; }
+.snackbar .underline-button { --underline-button-label: var(--color-label-inverse); }
+
+/* ---------- Notice Banner ---------- */
+.notice-banner {
+  --notice: var(--color-status-active);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-6);
+  background: color-mix(in srgb, var(--notice) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--notice) 30%, transparent);
+}
+.notice-banner--positive { --notice: var(--color-status-positive); }
+.notice-banner--cautionary { --notice: var(--color-status-cautionary); }
+.notice-banner--negative { --notice: var(--color-status-negative); }
+.notice-banner__bar { width: 3px; height: 12px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--notice); }
+.notice-banner__message { color: var(--color-label-alternative); }
+
+/* ---------- Tooltip ---------- */
+.tooltip-anchor { position: relative; display: inline-flex; }
+.tooltip {
+  position: absolute;
+  z-index: 30;
+  width: max-content;
+  max-width: 320px;
+  border-radius: var(--radius-6);
+  background: var(--feedback-bg);
+  color: var(--feedback-label);
+  box-shadow: var(--shadow-glass);
+  pointer-events: none;
+}
+.tooltip[hidden] { display: none; }
+.tooltip--small { padding: var(--spacing-4) var(--spacing-8); }
+.tooltip--medium { padding: var(--spacing-8) var(--spacing-12); }
+.tooltip::after { content: ''; position: absolute; border: 6px solid transparent; }
+.tooltip--top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.tooltip--top::after { top: 100%; left: 50%; margin-left: -6px; border-top-color: var(--feedback-bg); border-bottom-width: 0; }
+.tooltip--bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.tooltip--bottom::after { bottom: 100%; left: 50%; margin-left: -6px; border-bottom-color: var(--feedback-bg); border-top-width: 0; }
+.tooltip--left { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.tooltip--left::after { left: 100%; top: 50%; margin-top: -6px; border-left-color: var(--feedback-bg); border-right-width: 0; }
+.tooltip--right { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.tooltip--right::after { right: 100%; top: 50%; margin-top: -6px; border-right-color: var(--feedback-bg); border-left-width: 0; }

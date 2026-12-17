@@ -1,0 +1,39 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  box-sizing: border-box;
+  padding: var(--spacing-2) var(--spacing-8);
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--badge-bg, transparent);
+  color: var(--badge-fg);
+}
+.badge--sm { height: 20px; }
+.badge--md { height: 24px; }
+.badge--pill { border-radius: var(--radius-full); }
+.badge--round { border-radius: var(--radius-4); }
+.badge--outlined { background: transparent; box-shadow: inset 0 0 0 1px var(--badge-border); }
+.badge__icon { display: inline-flex; flex-shrink: 0; }
+.badge__icon > * { width: 100%; height: 100%; }
+.badge__title { margin-right: var(--spacing-2); }
+.badge--info { --badge-fg: var(--color-label-normal); }
+.badge--state-gray { --badge-bg: var(--color-surface-gray-tone); --badge-fg: var(--color-label-gray-tone); --badge-border: var(--color-line-normal); }
+.badge--state-blue { --badge-bg: var(--color-surface-blue-tone); --badge-fg: var(--color-label-blue-tone); --badge-border: var(--color-label-blue-tone); }
+.badge--state-green { --badge-bg: var(--color-surface-green-tone); --badge-fg: var(--color-label-green-tone); --badge-border: var(--color-label-green-tone); }
+.badge--state-amber { --badge-bg: var(--color-surface-amber-tone); --badge-fg: var(--color-label-amber-tone); --badge-border: var(--color-label-amber-tone); }
+.badge--state-red { --badge-bg: var(--color-surface-red-tone); --badge-fg: var(--color-label-red-tone); --badge-border: var(--color-label-red-tone); }
+.badge--info-gray { --badge-bg: var(--color-surface-gray-tone); --badge-border: var(--color-line-normal); }
+.badge--info-blue { --badge-bg: var(--xai-highlight-e-surface); --badge-border: var(--xai-highlight-e-masking); }
+.badge--info-green { --badge-bg: var(--xai-highlight-d-surface); --badge-border: var(--xai-highlight-d-masking); }
+.badge--info-amber { --badge-bg: var(--xai-highlight-c4c5-surface); --badge-border: var(--xai-highlight-c4c5-masking); }
+.badge--info-red { --badge-bg: var(--xai-highlight-c2-surface); --badge-border: var(--xai-highlight-c2-masking); }
+.badge--info-brand { --badge-bg: var(--color-brand-primary-light); --badge-border: var(--color-brand-primary-normal); }
+.badge--info-pink { --badge-bg: var(--xai-highlight-c1-surface); --badge-border: var(--xai-highlight-c1-masking); }
+.badge--info-orange { --badge-bg: var(--xai-highlight-c3-surface); --badge-border: var(--xai-highlight-c3-masking); }
+.badge--info-indigo { --badge-bg: var(--xai-highlight-f-surface); --badge-border: var(--xai-highlight-f-masking); }
+.badge--info-purple { --badge-bg: var(--xai-highlight-g-surface); --badge-border: var(--xai-highlight-g-masking); }
+.badge--info-brown { --badge-bg: var(--xai-highlight-h-surface); --badge-border: var(--xai-highlight-h-masking); }
+
+/* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
+.badge__icon > .icon { width: 100% !important; height: 100% !important; }

@@ -1,0 +1,63 @@
+.input__icon { width: 16px; height: 16px; }
+.input__clear,
+.file-input__button,
+.file-item__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-label-alternative);
+  cursor: pointer;
+  border-radius: var(--radius-4);
+}
+.input__clear:focus-visible,
+.file-input__button:focus-visible,
+.file-item__remove:focus-visible { outline: 2px solid var(--color-line-focused); }
+.file-input__button:disabled { color: var(--field-label-disabled); cursor: not-allowed; }
+
+/* ---------- Text Area v1.2 ---------- */
+.textarea { align-items: stretch; }
+.textarea--md,
+.textarea--lg { flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-8) var(--spacing-12); }
+.textarea--md { min-height: 88px; }
+.textarea--lg { min-height: 248px; }
+.textarea--xs .textarea__control,
+.textarea--sm .textarea__control { align-self: center; }
+.textarea__control { flex: 1; resize: none; min-height: 20px; }
+.textarea__control--resize { resize: vertical; }
+.textarea__footer { display: flex; justify-content: flex-end; color: var(--field-label-placeholder-light); }
+
+/* ---------- File Item v1.2 ---------- */
+.file-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  height: 24px;
+  max-width: 200px;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-4);
+  background: var(--color-surface-alternative);
+  color: var(--field-label);
+}
+.file-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-item--uploading { color: var(--field-label-placeholder); }
+.file-item--error { color: var(--color-status-negative); box-shadow: inset 0 0 0 1px var(--color-status-negative); }
+.file-item--disabled { background: none; color: var(--field-label-disabled); }
+.file-item__spin { animation: file-item-spin 1s linear infinite; }
+@keyframes file-item-spin { to { transform: rotate(360deg); } }
+
+/* ---------- File Input v1.2 ---------- */
+.file-input { position: relative; }
+.file-input--files { padding-left: var(--spacing-4); }
+.file-input--over { background: var(--field-bg-active); box-shadow: inset 0 0 0 1px var(--color-status-active); }
+.file-input__native { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.file-input__placeholder { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-input__files { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--spacing-4); overflow: hidden; }
+.file-input__more { color: var(--color-label-alternative); }
+
+/* 슬롯에 넣은 <Icon />은 슬롯 크기에 맞춰요 (Icon 기본 24px 덮어쓰기) */
+.input__icon > .icon { width: 100% !important; height: 100% !important; }

@@ -1,0 +1,15 @@
+.breadcrumb__list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0 var(--spacing-16);
+  min-height: 32px;
+  list-style: none;
+}
+.breadcrumb__item { display: inline-flex; align-items: center; }
+.breadcrumb__separator { color: var(--color-label-disabled); }
+.breadcrumb__link { color: var(--color-label-assistive); text-decoration: none; }
+a.breadcrumb__link:hover { color: var(--color-label-normal); text-decoration: underline; }
+.breadcrumb__ellipsis { color: var(--color-label-assistive); }
+.breadcrumb__current { color: var(--color-label-normal); }
