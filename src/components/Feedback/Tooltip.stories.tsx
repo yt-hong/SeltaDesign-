@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { Tooltip } from './Tooltip';
 
 const meta = preview.meta({
+  title: 'Components/Feedback/Tooltip',
   component: Tooltip,
   args: {
     content: '도움말',

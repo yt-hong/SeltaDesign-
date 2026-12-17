@@ -4,6 +4,7 @@ import { Icon } from '../Icon/Icon';
 import { IconButton } from './IconButton';
 
 const meta = preview.meta({
+  title: 'Components/Button/Icon Button',
   component: IconButton,
   args: { icon: <Icon name="settings-01" />, label: '설정', onClick: fn() },
 });

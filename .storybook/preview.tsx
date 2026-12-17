@@ -5,9 +5,12 @@ import '../src/index.css';
 import '../src/styles/tokens.css';
 import '../src/styles/component-tokens.css';
 import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
+import theme from './selta-theme';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
+  // 컴포넌트마다 Docs 페이지(모든 상태 + 코드 + props 표)를 자동으로 만들어요.
+  tags: ['autodocs'],
   decorators: [
     // Sementic 색 브랜드 모드: Neptune(기본) · Tube — tokens.css의 [data-brand] 로 전환
     withThemeByDataAttribute({
@@ -17,7 +20,11 @@ export default definePreview({
     }),
   ],
   parameters: {
+    // 미리보기를 가운데 정렬 (넓은 컴포넌트는 스토리에서 fullscreen으로 바꿔요)
+    layout: 'centered',
+    docs: { theme, toc: { headingSelector: 'h2, h3', title: '목차' } },
     controls: {
+      expanded: true,
       matchers: {
        color: /(background|color)$/i,
        date: /Date$/i,

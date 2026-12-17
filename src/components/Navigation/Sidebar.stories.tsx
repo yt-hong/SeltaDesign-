@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { SidebarFlyout, SidebarIconItem, SidebarItem, SidebarSectionLabel, SidebarTree } from './Sidebar';
 
 const meta = preview.meta({
+  title: 'Components/Navigation/Sidebar',
   component: SidebarItem,
   args: { label: '홈', icon: <Icon name="home-02" />, onClick: fn() },
   decorators: [(Story) => <div style={{ width: 240 }}><Story /></div>],

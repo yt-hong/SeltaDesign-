@@ -3,7 +3,8 @@ import { expect } from 'storybook/test';
 import { Icon } from '../Icon/Icon';
 import { Badge, InfoBadge } from './Badge';
 
-const meta = preview.meta({ component: Badge, args: { children: '검토 중' } });
+const meta = preview.meta({
+  title: 'Components/Chip & Badge/Badge', component: Badge, args: { children: '검토 중' } });
 
 export const Default = meta.story({});
 

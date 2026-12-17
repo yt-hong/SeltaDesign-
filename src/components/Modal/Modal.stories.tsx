@@ -8,6 +8,7 @@ import { TextInput } from '../Input/TextInput';
 import { Modal } from './Modal';
 
 const meta = preview.meta({
+  title: 'Components/Modal',
   component: Modal,
   args: { open: true, onClose: fn(), title: '모달 제목' },
   parameters: { layout: 'fullscreen', docs: { story: { inline: false, height: '420px' } } },

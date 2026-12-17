@@ -4,6 +4,7 @@ import { Icon } from '../Icon/Icon';
 import { Button } from './Button';
 
 const meta = preview.meta({
+  title: 'Components/Button/Button',
   component: Button,
   args: { children: '버튼', onClick: fn() },
 });

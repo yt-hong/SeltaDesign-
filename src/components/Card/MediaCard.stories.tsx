@@ -6,6 +6,7 @@ import { Icon } from '../Icon/Icon';
 import { MediaCard } from './MediaCard';
 
 const meta = preview.meta({
+  title: 'Components/Card/Media Card',
   component: MediaCard,
   args: {
     title: '기본 워크스페이스',

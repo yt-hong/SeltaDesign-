@@ -7,6 +7,7 @@ import { Card, CardBody, CardHeader } from './Card';
 const body = <div style={{ height: 120, borderRadius: 8, background: 'var(--color-surface-subtle)' }} />;
 
 const meta = preview.meta({
+  title: 'Components/Card/Card',
   component: Card,
   args: {
     children: (

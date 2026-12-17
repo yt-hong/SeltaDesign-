@@ -4,6 +4,7 @@ import { UnderlineButton } from './UnderlineButton';
 import { Icon } from '../Icon/Icon';
 
 const meta = {
+  title: 'Components/Button/Underline Button',
   component: UnderlineButton,
   tags: ['ai-generated'],
   args: { size: 'xs', children: '다시 시도' },

@@ -3,6 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { DatePicker } from './DatePicker';
 
 const meta = preview.meta({
+  title: 'Components/Date Picker/Date Picker',
   component: DatePicker,
   args: { 'aria-label': '발생일', today: '2026-12-17', onChange: fn() },
   decorators: [(Story) => <div style={{ minHeight: 420 }}><Story /></div>],

@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { Separator } from './Separator';
 
-const meta = preview.meta({ component: Separator });
+const meta = preview.meta({
+  title: 'Components/Separator', component: Separator });
 
 export const Horizontal = meta.story({
   args: { direction: 'horizontal', spacing: 8 },

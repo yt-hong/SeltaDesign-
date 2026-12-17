@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { NoticeBanner } from './NoticeBanner';
 
 const meta = preview.meta({
+  title: 'Components/Feedback/Notice Banner',
   component: NoticeBanner,
   args: { message: '설정을 변경하면 이후 생성되는 케이스부터 적용됩니다.' },
   decorators: [(Story) => <div style={{ width: 640 }}><Story /></div>],

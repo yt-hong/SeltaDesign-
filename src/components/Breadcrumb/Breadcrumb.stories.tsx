@@ -4,6 +4,7 @@ import { Select } from '../Select/Select';
 import { Breadcrumb } from './Breadcrumb';
 
 const meta = preview.meta({
+  title: 'Components/Breadcrumb',
   component: Breadcrumb,
   args: {
     items: [

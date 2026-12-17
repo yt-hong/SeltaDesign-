@@ -4,7 +4,8 @@ import { expect, fn } from 'storybook/test';
 import { Icon } from '../Icon/Icon';
 import { Chip } from './Chip';
 
-const meta = preview.meta({ component: Chip, args: { label: '검토 중' } });
+const meta = preview.meta({
+  title: 'Components/Chip & Badge/Chip', component: Chip, args: { label: '검토 중' } });
 
 export const Outlined = meta.story({});
 

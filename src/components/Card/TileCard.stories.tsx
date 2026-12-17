@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { TileCard } from './TileCard';
 
 const meta = preview.meta({
+  title: 'Components/Card/Tile Card',
   component: TileCard,
   args: { title: 'Safety DB', description: '안전성 정보 데이터베이스', icon: <Icon name="database-01" size={24} /> },
   decorators: [(Story) => <div style={{ width: 256 }}><Story /></div>],

@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { TextArea } from './TextArea';
 
 const meta = preview.meta({
+  title: 'Components/Input/Text Area',
   component: TextArea,
   args: { placeholder: '내용을 입력해 주세요', 'aria-label': '내용', maxLength: 100 },
   decorators: [(Story) => <div style={{ width: 320 }}><Story /></div>],

@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Icon } from './Icon';
 
 const meta = preview.meta({
+  title: 'Components/Icon',
   component: Icon,
   args: { name: 'search-md', size: 24 },
 });

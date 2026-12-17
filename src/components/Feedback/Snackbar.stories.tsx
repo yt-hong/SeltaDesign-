@@ -6,6 +6,7 @@ import { Snackbar } from './Snackbar';
 const undo = fn();
 
 const meta = preview.meta({
+  title: 'Components/Feedback/Snackbar',
   component: Snackbar,
   args: { title: '보고서를 삭제했습니다.', action: <UnderlineButton onClick={undo}>되돌리기</UnderlineButton> },
 });

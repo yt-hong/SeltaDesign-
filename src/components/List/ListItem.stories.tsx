@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { ListItem } from './ListItem';
 
 const meta = preview.meta({
+  title: 'Components/List Item',
   component: ListItem,
   args: { title: '2026년 1월 정기 점검 안내', meta: '2026.12.16', onClick: fn() },
   decorators: [(Story) => <ul style={{ width: 480, margin: 0, padding: 0 }}><Story /></ul>],

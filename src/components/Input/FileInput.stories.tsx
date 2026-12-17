@@ -5,6 +5,7 @@ import { FileInput, type FileInputFile } from './FileInput';
 import { FileItem } from './FileItem';
 
 const meta = preview.meta({
+  title: 'Components/Input/File Input',
   component: FileInput,
   args: { 'aria-label': '첨부 파일', onSelect: fn() },
   decorators: [(Story) => <div style={{ width: 320 }}><Story /></div>],

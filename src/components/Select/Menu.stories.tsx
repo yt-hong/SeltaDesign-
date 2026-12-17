@@ -4,6 +4,7 @@ import { Icon } from '../Icon/Icon';
 import { Menu, MenuItem } from './Menu';
 
 const meta = preview.meta({
+  title: 'Components/Menu & Select/Menu',
   component: Menu,
   args: { children: null },
 });

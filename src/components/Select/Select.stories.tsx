@@ -11,6 +11,7 @@ const options = [
 ];
 
 const meta = preview.meta({
+  title: 'Components/Menu & Select/Select',
   component: Select,
   args: { options, 'aria-label': '상태', onChange: fn() },
   decorators: [(Story) => <div style={{ width: 240, minHeight: 220 }}><Story /></div>],

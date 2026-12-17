@@ -7,6 +7,7 @@ import { Icon } from '../Icon/Icon';
 import { Header, HeaderMemberInfo } from './Header';
 
 const meta = preview.meta({
+  title: 'Components/Navigation/Header',
   component: Header,
   args: {
     path: <Breadcrumb items={[{ label: 'IVI', href: '#' }, { label: '케이스 관리', href: '#' }, { label: '케이스 상세' }]} />,

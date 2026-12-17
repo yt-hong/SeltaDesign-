@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { Checkbox } from './Checkbox';
 
-const meta = preview.meta({ component: Checkbox, args: { onChange: fn(), 'aria-label': '동의' } });
+const meta = preview.meta({
+  title: 'Components/Control/Checkbox', component: Checkbox, args: { onChange: fn(), 'aria-label': '동의' } });
 
 export const Unchecked = meta.story({
   play: async ({ canvas, userEvent, args }) => {

@@ -6,6 +6,7 @@ import { Icon } from '../Icon/Icon';
 import { TextInput } from './TextInput';
 
 const meta = preview.meta({
+  title: 'Components/Input/Text Input',
   component: TextInput,
   args: { placeholder: '입력해 주세요', 'aria-label': '이름' },
   decorators: [(Story) => <div style={{ width: 320 }}><Story /></div>],

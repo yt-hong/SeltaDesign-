@@ -6,6 +6,7 @@ import { Select } from '../Select/Select';
 import { Field } from './Field';
 
 const meta = preview.meta({
+  title: 'Components/Field',
   component: Field,
   args: { label: '라벨', supportingText: '도움말 텍스트', children: <TextInput size="sm" placeholder="입력해 주세요" /> },
   decorators: [(Story) => <div style={{ width: 480 }}><Story /></div>],

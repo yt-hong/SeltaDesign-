@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { Toast } from './Toast';
 
-const meta = preview.meta({ component: Toast, args: { message: '변경사항이 저장되었습니다.' } });
+const meta = preview.meta({
+  title: 'Components/Feedback/Toast', component: Toast, args: { message: '변경사항이 저장되었습니다.' } });
 
 export const Positive = meta.story({
   play: async ({ canvas }) => {

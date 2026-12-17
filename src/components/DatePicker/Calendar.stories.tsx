@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { Calendar } from './Calendar';
 
-const meta = preview.meta({ component: Calendar, args: { today: '2026-12-17', onApply: fn(), onCancel: fn() } });
+const meta = preview.meta({
+  title: 'Components/Date Picker/Calendar', component: Calendar, args: { today: '2026-12-17', onApply: fn(), onCancel: fn() } });
 
 export const Single = meta.story({ args: { defaultValue: '2026-12-10' } });
 

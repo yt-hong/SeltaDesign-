@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { Radio } from './Radio';
 
-const meta = preview.meta({ component: Radio, args: { name: 'demo', value: 'a', onChange: fn(), 'aria-label': '선택' } });
+const meta = preview.meta({
+  title: 'Components/Control/Radio', component: Radio, args: { name: 'demo', value: 'a', onChange: fn(), 'aria-label': '선택' } });
 
 export const Unchecked = meta.story({});
 

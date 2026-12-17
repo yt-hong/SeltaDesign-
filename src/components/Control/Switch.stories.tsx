@@ -2,7 +2,8 @@ import preview from '../../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { Switch } from './Switch';
 
-const meta = preview.meta({ component: Switch, args: { onChange: fn(), 'aria-label': '알림' } });
+const meta = preview.meta({
+  title: 'Components/Control/Switch', component: Switch, args: { onChange: fn(), 'aria-label': '알림' } });
 
 export const Off = meta.story({
   play: async ({ canvas, userEvent, args }) => {

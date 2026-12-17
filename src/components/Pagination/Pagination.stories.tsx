@@ -4,6 +4,7 @@ import { expect, fn } from 'storybook/test';
 import { Pagination, PaginationNavigation } from './Pagination';
 
 const meta = preview.meta({
+  title: 'Components/Pagination',
   component: Pagination,
   args: { current: 3, totalCount: 2475, pageSize: 25, onChange: fn(), onPageSizeChange: fn() },
   decorators: [(Story) => <div style={{ width: 960, paddingTop: 200 }}><Story /></div>],

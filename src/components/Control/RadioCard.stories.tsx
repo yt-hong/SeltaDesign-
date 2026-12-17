@@ -5,6 +5,7 @@ import { Button } from '../Button/Button';
 import { RadioCard } from './RadioCard';
 
 const meta = preview.meta({
+  title: 'Components/Control/Radio Card',
   component: RadioCard,
   args: { name: 'plan', value: 'std', label: '표준 양식', onChange: fn() },
   decorators: [(Story) => <div style={{ width: 400 }}><Story /></div>],

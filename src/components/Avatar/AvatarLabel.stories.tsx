@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { AvatarLabel } from './AvatarLabel';
 
 const meta = {
+  title: 'Components/Avatar/Avatar Label',
   component: AvatarLabel,
   tags: ['ai-generated'],
   args: { size: 'md', label: '권하은', description: 'name@seltasquare.com', showDescription: false },

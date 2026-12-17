@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { EmptyState } from './EmptyState';
 
 const meta = preview.meta({
+  title: 'Components/Empty State',
   component: EmptyState,
   args: { title: '데이터가 없습니다', description: '조건을 바꾸거나 새로 추가해 보세요.' },
 });

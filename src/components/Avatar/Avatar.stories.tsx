@@ -5,6 +5,7 @@ import { Avatar } from './Avatar';
 import samplePhoto from '../../assets/hero.png';
 
 const meta = {
+  title: 'Components/Avatar/Avatar',
   component: Avatar,
   tags: ['ai-generated'],
   args: { size: 'lg', type: 'initial', shape: 'circle', label: 'KW' },

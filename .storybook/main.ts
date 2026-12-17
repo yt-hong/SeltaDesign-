@@ -6,11 +6,41 @@ export default defineMain({
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
   "addons": [
-    "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
     "@storybook/addon-themes"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // 사이드바 순서 — Figma 페이지 순서와 같아요.
+  storySorts: [
+    {
+      order: [
+        'Foundations',
+        ['소개', 'Color', 'Typography', 'Spacing', 'Radius', 'Effects', 'Icon'],
+        'Components',
+        [
+          'Avatar', ['Avatar', 'Avatar Label', 'Avatar Action'],
+          'Breadcrumb',
+          'Button', ['Button', 'Icon Button', 'Action Bar', 'Underline Button'],
+          'Card', ['Card', 'Media Card', 'Tile Card'],
+          'Chip & Badge', ['Chip', 'Badge'],
+          'Control', ['Checkbox', 'Radio', 'Radio Card', 'Switch'],
+          'Date Picker', ['Date Picker', 'Calendar'],
+          'Empty State',
+          'Feedback', ['Toast', 'Snackbar', 'Tooltip', 'Notice Banner'],
+          'Field',
+          'Icon',
+          'Input', ['Text Input', 'Text Area', 'File Input'],
+          'List Item',
+          'Menu & Select', ['Select', 'Menu'],
+          'Modal',
+          'Navigation', ['Header', 'LNB', 'Sidebar'],
+          'Pagination',
+          'Scroll',
+          'Separator',
+        ],
+      ],
+    },
+  ],
 });

@@ -5,6 +5,7 @@ import { AvatarAction } from './AvatarAction';
 import samplePhoto from '../../assets/hero.png';
 
 const meta = {
+  title: 'Components/Avatar/Avatar Action',
   component: AvatarAction,
   tags: ['ai-generated'],
   args: {

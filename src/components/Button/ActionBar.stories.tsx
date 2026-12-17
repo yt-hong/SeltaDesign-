@@ -3,6 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { ActionBar } from './ActionBar';
 
 const meta = preview.meta({
+  title: 'Components/Button/Action Bar',
   component: ActionBar,
   args: { primaryLabel: '저장', secondaryLabel: '취소', onPrimary: fn(), onSecondary: fn() },
   decorators: [(Story) => <div style={{ width: 400, border: '1px dashed var(--color-line-neutral)' }}><Story /></div>],
