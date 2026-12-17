@@ -1,0 +1,27 @@
+.underline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--typography-font-family-base);
+  font-weight: var(--typography-font-weight-medium);
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  color: var(--underline-button-label);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+.underline-button:focus-visible {
+  outline: 2px solid var(--underline-button-label);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Size: xs 12 · sm 14 · md 16 (Medium) */
+.underline-button--xs { font-size: var(--typography-text-2xs-font-size); line-height: var(--typography-text-2xs-line-height); }
+.underline-button--sm { font-size: var(--typography-text-sm-font-size); line-height: var(--typography-text-sm-line-height); }
+.underline-button--md { font-size: var(--typography-text-md-font-size); line-height: var(--typography-text-md-line-height); letter-spacing: -0.01em; }

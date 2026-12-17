@@ -1,0 +1,50 @@
+/*
+ * SELTA Design System v1.2 tokens (Figma "1.2 디자인 시스템 (Working)")
+ * Names mirror the Figma variables, with "/" replaced by "-".
+ * e.g. color/surface/brand -> --color-surface-brand
+ */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  /* Typography */
+  --typography-font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --typography-font-weight-regular: 400;
+  --typography-font-weight-medium: 500;
+
+  --typography-text-3xs-font-size: 10px;
+  --typography-text-3xs-line-height: 16px;
+  --typography-text-2xs-font-size: 12px;
+  --typography-text-2xs-line-height: 16px;
+  --typography-text-xs-font-size: 13px;
+  --typography-text-xs-line-height: 20px;
+  --typography-text-sm-font-size: 14px;
+  --typography-text-sm-line-height: 20px;
+  --typography-text-md-font-size: 16px;
+  --typography-text-md-line-height: 24px;
+  --typography-text-lg-font-size: 18px;
+  --typography-text-lg-line-height: 28px;
+  --typography-text-xl-font-size: 20px;
+  --typography-text-xl-line-height: 28px;
+
+  /* Color (Sementic) */
+  --color-surface-brand: #ecedfe;
+  --color-surface-alternative: #f3f4f6;
+  --color-brand-primary-normal: #3d4ff5;
+  --color-label-normal: #111827;
+  --color-label-alternative: #374151;
+
+  /* Component: Underline Button (Brand mode) */
+  --underline-button-label: #3d4ff5;
+
+  /* Spacing (Primitives) */
+  --spacing-2: 2px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+
+  /* Radius (Primitives) */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+}
