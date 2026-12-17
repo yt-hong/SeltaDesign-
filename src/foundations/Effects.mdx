@@ -1,0 +1,19 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Shadows, Materials } from './docs/FoundationBlocks';
+
+<Meta title="Foundations/Effects" />
+
+# Effects
+
+## Shadow
+
+Figma Effect 스타일이에요. `shadow-toast` · `shadow-glass`는 배경 블러(`backdrop-filter`)도 함께 줘요 — `--shadow-toast-blur`, `--shadow-glass-blur`.
+유리 효과는 `.shadow-glass` 클래스 하나로 배경색(`surface/glass`)까지 적용돼요.
+
+<Unstyled><Shadows /></Unstyled>
+
+## Material
+
+Figma Paint 스타일(그라데이션)이에요. 그라데이션 각도는 Figma 값을 CSS로 옮긴 근사값이에요.
+
+<Unstyled><Materials /></Unstyled>

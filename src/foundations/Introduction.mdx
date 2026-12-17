@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/소개" />
+
+# SELTA Design System v1.2
+
+Figma **1.2 디자인 시스템 (Working)** 파일의 Foundations를 코드로 옮긴 문서예요. 값은 Figma 변수에서 그대로 생성했어요.
+
+## 쓰는 법
+
+```tsx
+import './styles/tokens.css'; // 앱 진입점에서 한 번
+```
+
+- 색은 **Sementic** 토큰(`--color-surface-*`, `--color-label-*` …)에서 골라요. Primitives(`--color-gray-500` 등)는 참조용이에요.
+- Spacing · Radius는 Sementic 층 없이 Primitives(`--spacing-16`, `--radius-8`)를 바로 써요. 이름 숫자 = px 값.
+- 텍스트는 Figma 텍스트 스타일과 같은 이름의 클래스를 써요: `Text md/Medium` → `.text-md-medium`
+- 브랜드 테마: 기본은 **Neptune**, 감싸는 요소에 `data-brand="tube"`를 주면 **Tube** 색으로 바뀌어요. 툴바의 Brand 메뉴로 미리 볼 수 있어요.
+
+## 페이지
+
+- [Color](?path=/docs/foundations-color--docs) · [Typography](?path=/docs/foundations-typography--docs) · [Spacing](?path=/docs/foundations-spacing--docs) · [Radius](?path=/docs/foundations-radius--docs) · [Effects](?path=/docs/foundations-effects--docs) · [Icon](?path=/docs/foundations-icon--docs)

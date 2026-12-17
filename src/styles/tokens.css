@@ -1,50 +1,497 @@
 /*
- * SELTA Design System v1.2 tokens (Figma "1.2 디자인 시스템 (Working)")
- * Names mirror the Figma variables, with "/" replaced by "-".
+ * SELTA Design System v1.2 tokens — generated from Figma "1.2 디자인 시스템 (Working)" variables.
+ * Do not edit by hand. Names = Figma variable names with '/' and spaces -> '-'.
  * e.g. color/surface/brand -> --color-surface-brand
  */
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 
+/* ---------- Primitives (참조용 · 디자인할 때는 Sementic을 쓰세요) ---------- */
 :root {
-  /* Typography */
-  --typography-font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --typography-font-weight-regular: 400;
-  --typography-font-weight-medium: 500;
-
-  --typography-text-3xs-font-size: 10px;
-  --typography-text-3xs-line-height: 16px;
-  --typography-text-2xs-font-size: 12px;
-  --typography-text-2xs-line-height: 16px;
-  --typography-text-xs-font-size: 13px;
-  --typography-text-xs-line-height: 20px;
-  --typography-text-sm-font-size: 14px;
-  --typography-text-sm-line-height: 20px;
-  --typography-text-md-font-size: 16px;
-  --typography-text-md-line-height: 24px;
-  --typography-text-lg-font-size: 18px;
-  --typography-text-lg-line-height: 28px;
-  --typography-text-xl-font-size: 20px;
-  --typography-text-xl-line-height: 28px;
-
-  /* Color (Sementic) */
-  --color-surface-brand: #ecedfe;
-  --color-surface-alternative: #f3f4f6;
-  --color-brand-primary-normal: #3d4ff5;
-  --color-label-normal: #111827;
-  --color-label-alternative: #374151;
-
-  /* Component: Underline Button (Brand mode) */
-  --underline-button-label: #3d4ff5;
-
-  /* Spacing (Primitives) */
-  --spacing-2: 2px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-
-  /* Radius (Primitives) */
+  --color-pink-25: #fef6f6;
+  --color-pink-50: #fdf2fa;
+  --color-pink-100: #fce7f6;
+  --color-pink-200: #fcceee;
+  --color-pink-300: #faa7e0;
+  --color-pink-400: #f670c7;
+  --color-pink-500: #ee46bc;
+  --color-pink-600: #dd2590;
+  --color-pink-700: #c11574;
+  --color-pink-800: #9e165f;
+  --color-pink-900: #851651;
+  --color-rose-25: #fff5f6;
+  --color-rose-50: #fff1f3;
+  --color-rose-100: #ffe4e8;
+  --color-rose-200: #fecdd6;
+  --color-rose-300: #fea3b4;
+  --color-rose-400: #fd6f8e;
+  --color-rose-500: #f63d68;
+  --color-rose-600: #e31b54;
+  --color-rose-700: #c01048;
+  --color-rose-800: #a11043;
+  --color-rose-900: #89123e;
+  --color-orange-25: #fffaf5;
+  --color-orange-50: #fff6ed;
+  --color-orange-100: #ffead5;
+  --color-orange-200: #fddcab;
+  --color-orange-300: #feb273;
+  --color-orange-400: #fd853a;
+  --color-orange-500: #fb6514;
+  --color-orange-600: #ec4a0a;
+  --color-orange-700: #c4320a;
+  --color-orange-800: #9c2a10;
+  --color-orange-900: #7e2410;
+  --color-red-25: #fffbfa;
+  --color-red-50: #fef3f2;
+  --color-red-100: #fee4e2;
+  --color-red-200: #fecdca;
+  --color-red-300: #fda29b;
+  --color-red-400: #f97066;
+  --color-red-500: #f04438;
+  --color-red-600: #d92d20;
+  --color-red-700: #b42318;
+  --color-red-800: #912018;
+  --color-red-900: #7a271a;
+  --color-slate-25: #fcfcfd;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-amber-25: #fffcf5;
+  --color-amber-50: #fffaeb;
+  --color-amber-100: #fef0c7;
+  --color-amber-200: #fedf89;
+  --color-amber-300: #fec84b;
+  --color-amber-400: #fdb022;
+  --color-amber-500: #f79009;
+  --color-amber-600: #dc6803;
+  --color-amber-700: #b54708;
+  --color-amber-800: #93370d;
+  --color-amber-900: #7a2e0e;
+  --color-green-25: #f6fef9;
+  --color-green-50: #ecfdf3;
+  --color-green-100: #d1fadf;
+  --color-green-200: #a6f4c5;
+  --color-green-300: #6ce9a6;
+  --color-green-400: #32d583;
+  --color-green-500: #12b76a;
+  --color-green-600: #039855;
+  --color-green-700: #027a48;
+  --color-green-800: #05603a;
+  --color-green-900: #054f31;
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-common-0: #ffffff;
+  --color-common-1000: #000000;
+  --color-neptune-25: #f7f7ff;
+  --color-tube-25: #f4fbfa;
+  --color-tube-50: #e6f8f5;
+  --color-tube-100: #c2eee7;
+  --color-tube-200: #91e0d4;
+  --color-tube-300: #5ed2bf;
+  --color-tube-400: #2ec5ac;
+  --color-tube-500: #00b89a;
+  --color-tube-600: #009c83;
+  --color-tube-700: #00836d;
+  --color-tube-800: #016a59;
+  --color-tube-900: #015555;
+  --color-neptune-50: #ecedfe;
+  --color-neptune-100: #d0d5fd;
+  --color-neptune-200: #acb3fb;
+  --color-neptune-300: #8590f9;
+  --color-neptune-400: #606ff7;
+  --color-neptune-500: #3d4ff5;
+  --color-neptune-600: #3443d0;
+  --color-neptune-700: #2b38ae;
+  --color-neptune-800: #232d8c;
+  --color-neptune-900: #1b246e;
+  --color-neutral-25: #fcfcfd;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  --color-stone-25: #fcfcfd;
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+  --color-blue-gray-25: #f7faff;
+  --color-blue-gray-50: #f1f5fc;
+  --color-blue-gray-100: #e0e7f7;
+  --color-blue-gray-200: #d2dcf3;
+  --color-blue-gray-300: #b7c4ea;
+  --color-blue-gray-400: #99a6e0;
+  --color-blue-gray-500: #8089d4;
+  --color-blue-gray-600: #6769c4;
+  --color-blue-gray-700: #5657ac;
+  --color-blue-gray-800: #48498b;
+  --color-blue-gray-900: #3f4170;
+  --color-blue-light-25: #f5fbff;
+  --color-blue-light-50: #f0f9ff;
+  --color-blue-light-100: #e0f2fe;
+  --color-blue-light-200: #b9e6fe;
+  --color-blue-light-300: #7cd4fd;
+  --color-blue-light-400: #36bffa;
+  --color-blue-light-500: #0ba5ec;
+  --color-blue-light-600: #0086c9;
+  --color-blue-light-700: #026aa2;
+  --color-blue-light-800: #065986;
+  --color-blue-light-900: #0b4a6f;
+  --color-blue-25: #f5faff;
+  --color-blue-50: #eff8ff;
+  --color-blue-100: #d1e9ff;
+  --color-blue-200: #b2ddff;
+  --color-blue-300: #84caff;
+  --color-blue-400: #53b1fd;
+  --color-blue-500: #2e90fa;
+  --color-blue-600: #1570ef;
+  --color-blue-700: #175cd3;
+  --color-blue-800: #1849a9;
+  --color-blue-900: #194185;
+  --color-indigo-25: #f5f8ff;
+  --color-indigo-50: #eef4ff;
+  --color-indigo-100: #e0eaff;
+  --color-indigo-200: #c7d7fe;
+  --color-indigo-300: #a4bcfd;
+  --color-indigo-400: #8098f9;
+  --color-indigo-500: #6172f3;
+  --color-indigo-600: #444ce7;
+  --color-indigo-700: #3538cd;
+  --color-indigo-800: #2d31a6;
+  --color-indigo-900: #2d3282;
+  --color-purple-25: #fafaff;
+  --color-zinc-25: #fcfcfd;
+  --color-purple-50: #f4f3ff;
+  --color-purple-100: #ebe9fe;
+  --color-purple-200: #d9d6fe;
+  --color-purple-300: #bdb4fe;
+  --color-purple-400: #9b8afb;
+  --color-zinc-50: #fafafa;
+  --color-purple-500: #7a5af8;
+  --color-purple-600: #6938ef;
+  --color-purple-700: #5925dc;
+  --color-purple-800: #4a1fb8;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-purple-900: #3e1c96;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+  --radius-0: 0px;
+  --radius-2: 2px;
   --radius-4: 4px;
+  --radius-6: 6px;
   --radius-8: 8px;
+  --radius-10: 10px;
   --radius-12: 12px;
   --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --font-family-pretendard: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-size-10: 10px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-30: 30px;
+  --font-size-36: 36px;
+  --font-size-48: 48px;
+  --font-size-56: 56px;
+  --font-size-60: 60px;
+  --font-size-72: 72px;
+  --line-height-16: 16px;
+  --line-height-20: 20px;
+  --line-height-24: 24px;
+  --line-height-28: 28px;
+  --line-height-32: 32px;
+  --line-height-40: 40px;
+  --line-height-48: 48px;
+  --line-height-64: 64px;
+  --line-height-72: 72px;
+  --line-height-80: 80px;
+  --line-height-92: 92px;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --spacing-52: 52px;
+  --spacing-56: 56px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-68: 68px;
+  --spacing-72: 72px;
+  --spacing-76: 76px;
+  --spacing-80: 80px;
+  --radius-40: 40px;
+  --radius-80: 80px;
   --radius-full: 9999px;
+  --color-alpha-transparent: #1f293700;
+  --color-alpha-white-10: #ffffff1a;
+  --color-alpha-white-14: #ffffff24;
+  --color-alpha-gray-400-70: #9ca3afb2;
+  --color-alpha-gray-800-6: #1f29370f;
+  --color-alpha-gray-800-10: #1f29371a;
+  --color-alpha-gray-800-12: #1f29371f;
+  --color-alpha-gray-900-80: #111827cc;
+  --color-alpha-neptune-500-10: #3d4ff51a;
+  --color-alpha-tube-500-10: #00b89a1a;
+  --color-alpha-red-500-10: #f044381a;
+  --color-alpha-red-500-15: #f0443826;
+  --color-alpha-orange-500-10: #fb65141a;
+  --color-alpha-amber-400-10: #fdb0221a;
+  --color-alpha-amber-800-10: #93370d1a;
+  --color-alpha-green-500-10: #12b76a1a;
+  --color-alpha-blue-light-500-10: #0ba5ec1a;
+  --color-alpha-purple-600-10: #6938ef1a;
+  --color-alpha-pink-500-10: #ee46bc1a;
+  --color-alpha-black-50: #00000080;
+  --color-alpha-tube-100-40: #c2eee766;
+  --color-alpha-gray-800-20: #1f293733;
+  --color-alpha-gray-800-40: #1f293766;
+  --color-alpha-white-80: #ffffffcc;
+  --color-alpha-black-24: #0000003d;
+  --color-alpha-gray-900-20: #11182733;
 }
+
+/* ---------- Sementic · Neptune (기본 브랜드) ---------- */
+:root,
+[data-brand='neptune'] {
+  --color-brand-primary-normal: var(--color-neptune-500);
+  --color-brand-primary-light: var(--color-indigo-50);
+  --color-brand-secondary-normal: var(--color-gray-800);
+  --color-label-normal: var(--color-gray-900);
+  --color-surface-normal: var(--color-common-0);
+  --color-background-normal: var(--color-common-0);
+  --color-background-alternative: var(--color-gray-100);
+  --color-background-subtle: var(--color-gray-200);
+  --color-surface-strong: var(--color-gray-400);
+  --color-surface-subtle: var(--color-gray-300);
+  --color-surface-alternative: var(--color-gray-100);
+  --color-surface-neutral: var(--color-gray-50);
+  --color-surface-inverse: var(--color-alpha-gray-900-80);
+  --color-surface-inverse-subtle: var(--color-alpha-gray-900-20);
+  --color-surface-blue-tone: var(--color-indigo-50);
+  --color-surface-green-tone: var(--color-green-50);
+  --color-surface-red-tone: var(--color-red-50);
+  --color-surface-amber-tone: var(--color-amber-50);
+  --color-surface-gray-tone: var(--color-gray-100);
+  --color-label-strong: var(--color-gray-950);
+  --color-label-alternative: var(--color-gray-700);
+  --color-label-assistive: var(--color-gray-600);
+  --color-label-informative: var(--color-gray-500);
+  --color-label-light: var(--color-gray-400);
+  --color-label-disabled: var(--color-gray-300);
+  --color-label-blue-tone: var(--color-blue-700);
+  --color-label-green-tone: var(--color-green-600);
+  --color-label-red-tone: var(--color-red-600);
+  --color-label-amber-tone: var(--color-amber-700);
+  --color-label-gray-tone: var(--color-gray-700);
+  --color-label-inverse: var(--color-common-0);
+  --color-line-normal: var(--color-gray-300);
+  --color-line-neutral: var(--color-gray-200);
+  --color-line-assistive: var(--color-gray-500);
+  --color-status-active: var(--color-neptune-500);
+  --color-status-active-effect: var(--color-alpha-neptune-500-10);
+  --color-status-positive: var(--color-green-500);
+  --color-status-cautionary: var(--color-orange-400);
+  --color-status-negative: var(--color-red-500);
+  --color-status-negative-effect: var(--color-alpha-red-500-10);
+  --color-status-inactive: var(--color-gray-400);
+  --color-interaction-normal: var(--color-alpha-transparent);
+  --color-interaction-hover: var(--color-alpha-gray-800-6);
+  --color-interaction-hover-on-dark: var(--color-alpha-white-10);
+  --color-interaction-pressed-on-dark: var(--color-alpha-white-14);
+  --color-interaction-hover-on-white: var(--color-gray-100);
+  --color-interaction-focused: var(--color-alpha-gray-800-10);
+  --color-interaction-pressed: var(--color-alpha-gray-800-12);
+  --typography-font-family-base: var(--font-family-pretendard);
+  --typography-font-weight-regular: var(--font-weight-400);
+  --typography-font-weight-medium: var(--font-weight-500);
+  --typography-font-weight-semibold: var(--font-weight-600);
+  --typography-font-weight-bold: var(--font-weight-700);
+  --typography-display-3xl-font-size: var(--font-size-72);
+  --typography-display-3xl-line-height: var(--line-height-92);
+  --typography-display-2xl-font-size: var(--font-size-60);
+  --typography-display-2xl-line-height: var(--line-height-80);
+  --typography-display-xl-font-size: var(--font-size-56);
+  --typography-display-xl-line-height: var(--line-height-72);
+  --typography-display-lg-font-size: var(--font-size-48);
+  --typography-display-lg-line-height: var(--line-height-64);
+  --typography-display-md-font-size: var(--font-size-36);
+  --typography-display-md-line-height: var(--line-height-48);
+  --typography-display-sm-font-size: var(--font-size-30);
+  --typography-display-sm-line-height: var(--line-height-40);
+  --typography-display-xs-font-size: var(--font-size-24);
+  --typography-display-xs-line-height: var(--line-height-32);
+  --typography-text-xl-font-size: var(--font-size-20);
+  --typography-text-xl-line-height: var(--line-height-28);
+  --typography-text-lg-font-size: var(--font-size-18);
+  --typography-text-lg-line-height: var(--line-height-28);
+  --typography-text-md-font-size: var(--font-size-16);
+  --typography-text-md-line-height: var(--line-height-24);
+  --typography-text-sm-font-size: var(--font-size-14);
+  --typography-text-sm-line-height: var(--line-height-20);
+  --typography-text-xs-font-size: var(--font-size-13);
+  --typography-text-xs-line-height: var(--line-height-20);
+  --typography-text-2xs-font-size: var(--font-size-12);
+  --typography-text-2xs-line-height: var(--line-height-16);
+  --typography-text-3xs-font-size: var(--font-size-10);
+  --typography-text-3xs-line-height: var(--line-height-16);
+  --color-background-inverse: var(--color-gray-900);
+  --color-background-dimmed: var(--color-alpha-black-50);
+  --color-surface-brand: var(--color-neptune-50);
+  --color-surface-brand-strong: var(--color-neptune-100);
+  --color-surface-glass: var(--color-alpha-white-80);
+  --color-background-image-dim: var(--color-alpha-black-24);
+  --color-line-hover: var(--color-alpha-gray-400-70);
+  --color-line-focused: var(--color-gray-900);
+  --color-line-selected: var(--color-indigo-400);
+  --color-brand-primary-strong: var(--color-neptune-600);
+  --color-label-inverse-alternative: var(--color-gray-300);
+
+  /* Component · Underline Button (Brand mode) */
+  --underline-button-label: var(--color-brand-primary-normal);
+}
+
+/* ---------- Sementic · Tube (Neptune과 다른 값만) ---------- */
+[data-brand='tube'] {
+  --color-brand-primary-normal: var(--color-tube-500);
+  --color-brand-primary-light: var(--color-tube-50);
+  --color-status-active: var(--color-tube-500);
+  --color-status-active-effect: var(--color-alpha-tube-500-10);
+  --color-surface-brand: var(--color-tube-50);
+  --color-surface-brand-strong: var(--color-tube-100);
+  --color-line-selected: var(--color-tube-400);
+  --color-brand-primary-strong: var(--color-tube-600);
+}
+
+/* ---------- Effect styles ---------- */
+:root {
+  --shadow-xs: 0 1px 2px 0 #1018280d;
+  --shadow-xl: 0 8px 8px -4px #10182808, 0 20px 24px -4px #10182814;
+  --shadow-field-active: 0 0 0 2px #3d4ff51a, 0 1px 2px 0 #1018280d;
+  --shadow-field-error: 0 0 0 2px #f044381a, 0 1px 2px 0 #1018280d;
+  --shadow-toast: 0 8px 8px -4px #10182808, 0 20px 24px -4px #10182814;
+  --shadow-toast-blur: blur(10px);
+  --shadow-glass: 0 8px 8px -4px #10182808, 0 20px 24px -4px #10182814;
+  --shadow-glass-blur: blur(16px);
+
+  /* Material (Paint styles) — 각도는 Figma 그라데이션 핸들을 CSS 각도로 옮긴 근사값 */
+  --material-dimmed: linear-gradient(180deg, #00000099 0%, #00000066 100%);
+  --material-gradient-ai-1: linear-gradient(132deg, #7a5af8 0%, #2e90fa 100%);
+  --material-gradient-ai-2: linear-gradient(90deg, #7a5af8 0%, #ac4fd7 100%);
+  --material-gradient-ai-button: conic-gradient(from 90deg, #6938ef 0%, #b743f7 10%, #36bffa 25%, #b743f7 41%, #6938ef 50%, #903ef3 59%, #36bffa 75%, #903ef3 90%, #6938ef 100%);
+  --background-home: linear-gradient(180deg, #eef4ff 0%, #ffffff 100%);
+}
+
+.shadow-glass { box-shadow: var(--shadow-glass); backdrop-filter: var(--shadow-glass-blur); background: var(--color-surface-glass); }
+
+/* ---------- Text styles (Figma 텍스트 스타일과 같은 이름: Text md/Medium -> .text-md-medium) ---------- */
+.display-3xl-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-3xl-font-size); line-height: var(--typography-display-3xl-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-3xl-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-3xl-font-size); line-height: var(--typography-display-3xl-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-3xl-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-3xl-font-size); line-height: var(--typography-display-3xl-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-3xl-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-3xl-font-size); line-height: var(--typography-display-3xl-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-2xl-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-2xl-font-size); line-height: var(--typography-display-2xl-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-2xl-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-2xl-font-size); line-height: var(--typography-display-2xl-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-2xl-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-2xl-font-size); line-height: var(--typography-display-2xl-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-2xl-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-2xl-font-size); line-height: var(--typography-display-2xl-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xl-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xl-font-size); line-height: var(--typography-display-xl-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xl-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xl-font-size); line-height: var(--typography-display-xl-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xl-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xl-font-size); line-height: var(--typography-display-xl-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xl-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xl-font-size); line-height: var(--typography-display-xl-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-lg-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-lg-font-size); line-height: var(--typography-display-lg-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-lg-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-lg-font-size); line-height: var(--typography-display-lg-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-lg-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-lg-font-size); line-height: var(--typography-display-lg-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-lg-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-lg-font-size); line-height: var(--typography-display-lg-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-md-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-md-font-size); line-height: var(--typography-display-md-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-md-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-md-font-size); line-height: var(--typography-display-md-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-md-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-md-font-size); line-height: var(--typography-display-md-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-md-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-md-font-size); line-height: var(--typography-display-md-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-sm-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-sm-font-size); line-height: var(--typography-display-sm-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-sm-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-sm-font-size); line-height: var(--typography-display-sm-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-sm-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-sm-font-size); line-height: var(--typography-display-sm-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-sm-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-sm-font-size); line-height: var(--typography-display-sm-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xs-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xs-font-size); line-height: var(--typography-display-xs-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xs-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xs-font-size); line-height: var(--typography-display-xs-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xs-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xs-font-size); line-height: var(--typography-display-xs-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.display-xs-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-display-xs-font-size); line-height: var(--typography-display-xs-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.02em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xl-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xl-font-size); line-height: var(--typography-text-xl-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xl-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xl-font-size); line-height: var(--typography-text-xl-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xl-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xl-font-size); line-height: var(--typography-text-xl-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xl-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xl-font-size); line-height: var(--typography-text-xl-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-lg-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-lg-font-size); line-height: var(--typography-text-lg-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-lg-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-lg-font-size); line-height: var(--typography-text-lg-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-lg-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-lg-font-size); line-height: var(--typography-text-lg-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-lg-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-lg-font-size); line-height: var(--typography-text-lg-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-md-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-md-font-size); line-height: var(--typography-text-md-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-md-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-md-font-size); line-height: var(--typography-text-md-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-md-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-md-font-size); line-height: var(--typography-text-md-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-md-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-md-font-size); line-height: var(--typography-text-md-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.01em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-sm-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-sm-font-size); line-height: var(--typography-text-sm-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-sm-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-sm-font-size); line-height: var(--typography-text-sm-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-sm-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-sm-font-size); line-height: var(--typography-text-sm-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-sm-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-sm-font-size); line-height: var(--typography-text-sm-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xs-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xs-font-size); line-height: var(--typography-text-xs-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xs-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xs-font-size); line-height: var(--typography-text-xs-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xs-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xs-font-size); line-height: var(--typography-text-xs-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-xs-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-xs-font-size); line-height: var(--typography-text-xs-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-2xs-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-2xs-font-size); line-height: var(--typography-text-2xs-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-2xs-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-2xs-font-size); line-height: var(--typography-text-2xs-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-2xs-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-2xs-font-size); line-height: var(--typography-text-2xs-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-2xs-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-2xs-font-size); line-height: var(--typography-text-2xs-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-3xs-regular { font-family: var(--typography-font-family-base); font-size: var(--typography-text-3xs-font-size); line-height: var(--typography-text-3xs-line-height); font-weight: var(--typography-font-weight-regular); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-3xs-medium { font-family: var(--typography-font-family-base); font-size: var(--typography-text-3xs-font-size); line-height: var(--typography-text-3xs-line-height); font-weight: var(--typography-font-weight-medium); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-3xs-semibold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-3xs-font-size); line-height: var(--typography-text-3xs-line-height); font-weight: var(--typography-font-weight-semibold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+.text-3xs-bold { font-family: var(--typography-font-family-base); font-size: var(--typography-text-3xs-font-size); line-height: var(--typography-text-3xs-line-height); font-weight: var(--typography-font-weight-bold); letter-spacing: -0.005em; font-feature-settings: 'lnum' 1, 'tnum' 1; }

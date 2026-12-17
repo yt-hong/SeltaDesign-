@@ -1,0 +1,26 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { IconGallery, Flags } from './docs/FoundationBlocks';
+
+<Meta title="Foundations/Icon" />
+
+# Icon
+
+Figma **Foundations › Icon** 페이지의 아이콘 189개예요. 아이콘을 누르면 코드가 복사돼요.
+
+```tsx
+import { Icon } from './components/Icon/Icon';
+
+<Icon name="search-md" />                                   // line (기본)
+<Icon variant="solid" name="bell-01" color="var(--color-label-alternative)" />
+<Icon variant="graphics" name="success" size={48} />
+```
+
+- **line · solid**: 단색. 글자색(`currentColor`)을 따라가니 `color`에 Sementic 토큰을 넣어요. (`caret-ascending` · `caret-descending`은 두 색이라 고정)
+- **graphics**: 여러 색이 들어간 그래픽이라 색이 고정돼요.
+- 크기는 `size`(px)로 바꿔요. 원본은 24.
+
+<Unstyled><IconGallery /></Unstyled>
+
+## Misc icons · 국기
+
+<Unstyled><Flags /></Unstyled>

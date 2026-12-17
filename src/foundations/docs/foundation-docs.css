@@ -1,0 +1,53 @@
+/* Storybook 파운데이션 문서 페이지 전용 스타일 */
+.fd-stack { display: flex; flex-direction: column; gap: 32px; font-family: var(--typography-font-family-base); }
+.fd-h { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--color-label-normal); text-transform: capitalize; }
+.fd-muted { color: var(--color-label-assistive); font-size: 12px; }
+.fd-desc { color: var(--color-label-alternative); font-size: 12px; line-height: 16px; }
+
+.fd-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.fd-chip { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.fd-chip-color { display: block; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--color-alpha-gray-800-10); }
+.fd-chip-step { font-weight: 600; color: var(--color-label-normal); }
+.fd-chip-hex { color: var(--color-label-assistive); font-family: ui-monospace, monospace; font-size: 11px; }
+
+.fd-checker {
+  position: relative; overflow: hidden;
+  background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%), linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e5e7eb 75%), linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+  background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+.fd-checker > span { position: absolute; inset: 0; }
+.fd-swatch { display: block; width: 40px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--color-alpha-gray-800-10); }
+
+.fd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fd-table th { text-align: left; font-weight: 600; font-size: 12px; color: var(--color-label-assistive); padding: 8px; border-bottom: 1px solid var(--color-line-neutral); }
+.fd-table td { padding: 8px; border-bottom: 1px solid var(--color-line-neutral); vertical-align: middle; }
+
+.fd-var {
+  font: 12px/16px ui-monospace, monospace; color: var(--color-brand-primary-normal);
+  background: var(--color-surface-neutral); border: 0; border-radius: 4px; padding: 2px 6px; cursor: pointer;
+}
+.fd-var:hover { background: var(--color-surface-brand); }
+
+.fd-type-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; color: var(--color-label-normal); }
+.fd-bar { display: block; height: 12px; background: var(--color-brand-primary-normal); border-radius: 2px; min-width: 1px; }
+
+.fd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.fd-tile { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.fd-radius { display: block; width: 72px; height: 72px; background: var(--color-surface-brand); border: 1px solid var(--color-brand-primary-normal); }
+.fd-shadow { display: block; width: 120px; height: 72px; background: var(--color-surface-normal); border-radius: 12px; margin: 8px 0 16px; }
+.fd-flag { display: block; line-height: 0; }
+
+.fd-search {
+  width: 100%; max-width: 360px; height: 36px; padding: 0 12px; font-size: 14px; border-radius: 8px;
+  border: 1px solid var(--color-line-normal); font-family: inherit;
+}
+.fd-search:focus { outline: none; border-color: var(--color-line-focused); }
+.fd-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 8px; }
+.fd-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; border: 1px solid var(--color-line-neutral);
+  border-radius: 8px; background: var(--color-surface-normal); color: var(--color-label-normal); cursor: pointer; font: 11px/14px inherit;
+  word-break: break-all;
+}
+.fd-icon:hover { background: var(--color-interaction-hover-on-white); }
+.fd-table td:not(:last-child) { white-space: nowrap; }
