@@ -1,65 +1,15 @@
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
-  /* ================= SELTA 사이드바 ================= */
-  #storybook-explorer-tree { font-family: Pretendard, system-ui, sans-serif; }
-
-  /* 구역 제목 (FOUNDATIONS · COMPONENTS) */
-  .sidebar-subheading {
-    margin-top: 12px !important;
-    padding-left: 8px !important;
-  }
+  /* Circuit UI처럼 납작한 사이드바 — 메뉴 글자 14px, 선택 항목은 검정 바탕 */
+  .sidebar-item { font-size: 14px !important; min-height: 32px !important; }
   .sidebar-subheading,
   .sidebar-subheading *,
-  [data-sticky-item-id],
-  [data-sticky-item-id] * {
-    font-size: 11px !important;
+  #storybook-explorer-tree button[data-sticky-item-id] {
+    font-size: 12px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.06em !important;
-    text-transform: uppercase !important;
-    color: #9ca3af !important;
-  }
-
-  /* 항목 공통 — 높이 · 둥근 모서리 · 여백 */
-  .sidebar-item {
-    min-height: 32px !important;
-    margin: 1px 0 !important;
-    border-radius: 6px !important;
+    letter-spacing: 0.02em !important;
     color: #374151 !important;
-    font-size: 14px !important;
   }
-  .sidebar-item:hover { background: #f3f4f6 !important; }
-
-  /* 들여쓰기 세로줄 · 종류 아이콘(책갈피 · 문서 · 격자 · 폴더) 숨기기 → 글자만 깔끔하게 */
-  .sidebar-item [data-indent-line] { display: none !important; }
-  .sidebar-item svg[type='story'],
-  .sidebar-item svg[type='document'],
-  .sidebar-item svg[type='docs'],
-  .sidebar-item svg[type='component'],
-  .sidebar-item svg[type='group'] { display: none !important; }
-  /* 폴더 · 컴포넌트는 펼침 화살표를 항상 보여줘요 */
-  .sidebar-item .static-only { display: none !important; }
-  .sidebar-item .hover-only { display: inline-flex !important; color: #9ca3af; }
-
-  /* 폴더(Button · Card …) — 굵게 */
-  .sidebar-item[data-nodetype='group'],
-  .sidebar-item[data-nodetype='group'] * { font-weight: 600 !important; color: #111827 !important; }
-
-  /* 컴포넌트(Button · Icon Button …) */
-  .sidebar-item[data-nodetype='component'] { color: #1f2937 !important; font-weight: 500 !important; }
-
-  /* 상태(Primary · Disabled …) · Docs — 작고 연하게 */
-  .sidebar-item[data-nodetype='story'],
-  .sidebar-item[data-nodetype='docs'] { font-size: 13px !important; color: #6b7280 !important; min-height: 28px !important; }
-
-  /* 선택된 항목 — 연한 파랑 바탕 + 파란 글자 */
-  .sidebar-item[data-selected='true'],
-  .sidebar-item[data-selected='true']:hover {
-    background: #ecedfe !important;
-    color: #3d4ff5 !important;
-    font-weight: 600 !important;
-  }
-  .sidebar-item[data-selected='true'] * { color: #3d4ff5 !important; }
-  #storybook-explorer-tree .sidebar-item::before { display: none !important; opacity: 0 !important; }
-  /* 맨 위에 고정되는 구역 제목 */
-  #storybook-explorer-tree button[data-sticky-item-id] { font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important; color: #9ca3af !important; }
+  .sidebar-item[data-selected='true'] [data-indent-line][data-selection-line] { display: none !important; }
 </style>

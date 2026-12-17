@@ -6,6 +6,7 @@ import '../src/styles/tokens.css';
 import '../src/styles/component-tokens.css';
 import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
 import theme from './selta-theme';
+import { DocsPage } from './components';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
@@ -22,7 +23,7 @@ export default definePreview({
   parameters: {
     // 미리보기를 가운데 정렬 (넓은 컴포넌트는 스토리에서 fullscreen으로 바꿔요)
     layout: 'centered',
-    docs: { theme, toc: { headingSelector: 'h2, h3', title: '목차' } },
+    docs: { theme, page: DocsPage, toc: { headingSelector: 'h2, h3', title: '목차' } },
     controls: {
       expanded: true,
       matchers: {

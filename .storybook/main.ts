@@ -12,12 +12,16 @@ export default defineMain({
     "@storybook/addon-themes"
   ],
   "framework": "@storybook/react-vite",
+  // 로고 · 파비콘
+  staticDirs: ["./public"],
   // 사이드바 순서 — Figma 페이지 순서와 같아요.
   storySorts: [
     {
       order: [
+        '소개',
+        ['홈', '사용법'],
         'Foundations',
-        ['소개', 'Color', 'Typography', 'Spacing', 'Radius', 'Effects', 'Icon'],
+        ['Color', 'Typography', 'Spacing', 'Radius', 'Effects', 'Icon'],
         'Components',
         [
           'Avatar', ['Avatar', 'Avatar Label', 'Avatar Action'],
