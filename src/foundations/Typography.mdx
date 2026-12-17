@@ -1,11 +1,26 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Intro, Rules } from '../../.storybook/components';
 import { TypeScale } from './docs/FoundationBlocks';
 
 <Meta title="Foundations/Typography" />
 
 # Typography
 
-글꼴은 **Pretendard**. 행간은 px, 숫자는 고정폭(`tnum`)으로 맞춰요.
-클래스 이름은 Figma 텍스트 스타일과 같아요: `Text md/Medium` → `.text-md-medium`
+<Intro>
+  글꼴은 Pretendard예요. 클래스 이름은 Figma 텍스트 스타일과 같아요 — <code>Text md/Medium</code> → <code>.text-md-medium</code>.
+  굵기 이름을 누르면 클래스 이름이 복사돼요.
+</Intro>
+
+## 사용 기준
+
+<Unstyled>
+<Rules items={[
+  '글자 크기 · 행간 · 자간은 텍스트 스타일 클래스로만 정해요. font-size를 직접 넣지 않아요.',
+  '행간은 px로 정해져 있어요. %로 바꾸지 않아요.',
+  '숫자는 고정폭(tnum)이라 표 · 금액이 세로로 잘 맞아요.',
+  '캡션 · 보조 문구는 12px(Text 2xs)를 쓰고, 13px(Text xs)는 되도록 쓰지 않아요.',
+  '버튼 문구는 Semibold예요.',
+]} />
+</Unstyled>
 
 <Unstyled><TypeScale /></Unstyled>

@@ -20,41 +20,57 @@ function VarName({ name }: { name: string }) {
   );
 }
 
+/** 팔레트 — 한 줄에 단계별 색 띠. 칸에 마우스를 올리면 hex, 누르면 var() 복사 */
 export function PrimitivePalettes() {
   return (
-    <div className="fd-stack">
+    <div className="fd-ramps">
       {Object.entries(tokens.palettes).map(([palette, steps]) => (
-        <section key={palette}>
-          <h4 className="fd-h">{palette}</h4>
-          <div className="fd-palette">
+        <div key={palette} className="fd-ramp">
+          <span className="fd-ramp__name">{palette}</span>
+          <div className="fd-ramp__steps">
             {steps.map((s) => (
-              <div key={s.name} className="fd-chip">
-                <span className="fd-chip-color" style={{ background: s.value }} />
-                <span className="fd-chip-step">{s.step}</span>
-                <span className="fd-chip-hex">{s.value}</span>
-              </div>
+              <button
+                type="button"
+                key={s.name}
+                className="fd-ramp__step"
+                title={`${s.cssVar} · ${s.value} (누르면 복사)`}
+                onClick={() => copy(`var(${s.cssVar})`)}
+              >
+                <span className="fd-ramp__color" style={{ background: s.value }} />
+                <span className="fd-ramp__label">{s.step}</span>
+              </button>
             ))}
           </div>
-        </section>
+        </div>
       ))}
-      <section>
-        <h4 className="fd-h">alpha (투명도 색)</h4>
-        <div className="fd-palette">
+      <div className="fd-ramp">
+        <span className="fd-ramp__name">alpha</span>
+        <div className="fd-ramp__steps fd-ramp__steps--wrap">
           {tokens.alpha.map((s) => (
-            <div key={s.name} className="fd-chip">
-              <span className="fd-chip-color fd-checker">
+            <button type="button" key={s.name} className="fd-ramp__step" title={`${s.cssVar} · ${s.value}`} onClick={() => copy(`var(${s.cssVar})`)}>
+              <span className="fd-ramp__color fd-checker">
                 <span style={{ background: s.value }} />
               </span>
-              <span className="fd-chip-step">{s.name.replace('color/alpha/', '')}</span>
-              <span className="fd-chip-hex">{s.value}</span>
-            </div>
+              <span className="fd-ramp__label">{s.name.replace('color/alpha/', '')}</span>
+            </button>
           ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 }
 
+const groupLabel: Record<string, string> = {
+  brand: 'Brand · 브랜드 강조',
+  label: 'Label · 글자 · 아이콘',
+  surface: 'Surface · 카드 · 입력창 같은 면',
+  background: 'Background · 페이지 · 구역 바탕',
+  line: 'Line · 테두리 · 구분선',
+  status: 'Status · 상태',
+  interaction: 'Interaction · hover · pressed · focus',
+};
+
+/** Sementic 색 — 그룹별 카드. 왼쪽 Neptune · 오른쪽 Tube */
 export function SemanticColors() {
   const groups = useMemo(() => {
     const g: Record<string, (typeof tokens.semantic)[number][]> = {};
@@ -65,80 +81,71 @@ export function SemanticColors() {
     <div className="fd-stack">
       {Object.entries(groups).map(([group, items]) => (
         <section key={group}>
-          <h4 className="fd-h">{group}</h4>
-          <table className="fd-table">
-            <thead>
-              <tr>
-                <th>Neptune</th>
-                <th>Tube</th>
-                <th>토큰</th>
-                <th>참조</th>
-                <th>쓰는 곳</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((t) => (
-                <tr key={t.name}>
-                  <td>
-                    <span className="fd-swatch fd-checker">
-                      <span style={{ background: t.neptune }} />
-                    </span>
-                  </td>
-                  <td>
-                    <span className="fd-swatch fd-checker">
-                      <span style={{ background: t.tube }} />
-                    </span>
-                  </td>
-                  <td>
-                    <VarName name={t.cssVar} />
-                  </td>
-                  <td className="fd-muted">{t.alias ?? t.neptune}</td>
-                  <td className="fd-desc">{t.description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h3 className="fd-group">{groupLabel[group] ?? group}</h3>
+          <div className="fd-cards">
+            {items.map((t) => (
+              <div key={t.name} className="fd-card">
+                <div className="fd-card__swatch fd-checker">
+                  <span style={{ background: t.neptune }} title="Neptune" />
+                  {t.tube !== t.neptune && <span style={{ background: t.tube }} title="Tube" />}
+                </div>
+                <div className="fd-card__body">
+                  <VarName name={t.cssVar} />
+                  <span className="fd-card__ref">{t.alias ?? t.neptune}</span>
+                  {t.description && <span className="fd-card__desc">{t.description}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       ))}
     </div>
   );
 }
 
+/** 글자 크기 — 스타일마다 한 줄 미리보기 + 굵기 클래스 */
 export function TypeScale() {
+  const groups = [
+    { title: 'Display · 큰 제목 · 숫자', items: tokens.typography.filter((t) => t.className.startsWith('display')) },
+    { title: 'Text · 본문 · UI', items: tokens.typography.filter((t) => t.className.startsWith('text')) },
+  ];
   return (
-    <table className="fd-table">
-      <thead>
-        <tr>
-          <th>스타일</th>
-          <th>크기 / 행간</th>
-          <th>자간</th>
-          <th>미리보기 (Regular · Medium · Semibold · Bold)</th>
-        </tr>
-      </thead>
-      <tbody>
-        {tokens.typography.map((t) => (
-          <tr key={t.name}>
-            <td>
-              <strong>{t.name}</strong>
-              <div className="fd-muted">.{t.className}-medium</div>
-            </td>
-            <td>
-              {t.fontSize} / {t.lineHeight}
-            </td>
-            <td>{t.letterSpacing}</td>
-            <td>
-              <div className="fd-type-row">
-                {tokens.weights.map((w) => (
-                  <span key={w.name} className={`${t.className}-${w.name}`}>
-                    가나다 Aa
+    <div className="fd-stack">
+      {groups.map((g) => (
+        <section key={g.title}>
+          <h3 className="fd-group">{g.title}</h3>
+          <div className="fd-type">
+            {g.items.map((t) => (
+              <div key={t.name} className="fd-type__row">
+                <div className="fd-type__meta">
+                  <strong>{t.name}</strong>
+                  <span>
+                    {t.fontSize} / {t.lineHeight} · {t.letterSpacing}
                   </span>
-                ))}
+                </div>
+                <div className="fd-type__sample">
+                  <span className={`${t.className}-medium`}>{t.className.startsWith("display") ? "가나다 Aa 123" : "다람쥐 헌 쳇바퀴에 타고파 Aa 123"}</span>
+                  <div className="fd-type__weights">
+                    {tokens.weights.map((w) => (
+                      <button
+                        type="button"
+                        key={w.name}
+                        className="fd-type__weight"
+                        style={{ fontWeight: w.value }}
+                        title="클래스 이름 복사"
+                        onClick={() => copy(`${t.className}-${w.name}`)}
+                      >
+                        .{t.className}-{w.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 

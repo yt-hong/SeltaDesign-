@@ -36,3 +36,42 @@
 .sd-teasers + h2 { margin-top: 8px !important; }
 .sd-status-list { display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: center; margin: 16px 0 0; }
 .sd-status-list p { margin: 0 !important; font: 400 14px/20px Pretendard, system-ui, sans-serif; color: #4b5563; }
+
+/* 사용 가이드 */
+.sd-guide { margin: 48px 0 56px; }
+.sd-lead { margin: -4px 0 16px !important; color: #6b7280 !important; font: 400 14px/22px Pretendard, system-ui, sans-serif !important; }
+.sd-choose { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0 0 40px; }
+.sd-choose__item { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 10px; background: #f9fafb; border: 1px solid #f3f4f6; }
+.sd-choose__item code { align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #fff; border: 1px solid #e5e7eb; font: 600 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: #111827; }
+.sd-choose__item span { font: 400 14px/20px Pretendard, system-ui, sans-serif; color: #4b5563; }
+.sd-rules { list-style: none; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+.sd-rule { display: flex; gap: 12px; align-items: flex-start; margin: 0 !important; padding: 12px 16px; border-radius: 10px; font: 400 14px/22px Pretendard, system-ui, sans-serif; color: #374151; }
+.sd-rule--do { background: #f6fef9; border: 1px solid #d1fadf; }
+.sd-rule--dont { background: #fffbfa; border: 1px solid #fee4e2; }
+.sd-rule__mark { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font: 700 11px/1 system-ui; color: #fff; }
+.sd-rule--do .sd-rule__mark { background: #12b76a; }
+.sd-rule--dont .sd-rule__mark { background: #f04438; }
+.sd-guide__source { margin: 16px 0 0 !important; font: 400 12px/18px Pretendard, system-ui, sans-serif !important; color: #9ca3af !important; }
+.sd-guide__source a { color: #6b7280 !important; }
+
+/* Feedback 고르는 법 */
+.sd-steps { display: flex; flex-direction: column; gap: 8px; margin: 0 0 40px; }
+.sd-steps > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; font: 400 14px/20px Pretendard, system-ui, sans-serif; color: #374151; }
+.sd-steps b { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #111827; color: #fff; font: 700 12px/1 Pretendard, system-ui; flex-shrink: 0; }
+.sd-steps span { flex: 1; }
+.sd-steps code { padding: 2px 8px; border-radius: 6px; background: #ecedfe; color: #3d4ff5; font: 600 12px/18px ui-monospace, Menlo, monospace; border: 0; }
+.sd-compare { display: flex; flex-direction: column; margin: 0 0 40px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+.sd-compare > div { display: grid; grid-template-columns: 120px repeat(4, 1fr); border-top: 1px solid #f3f4f6; }
+.sd-compare > div:first-child { border-top: 0; background: #f9fafb; }
+.sd-compare span, .sd-compare b, .sd-compare p { margin: 0 !important; padding: 12px 14px; font: 400 13px/20px Pretendard, system-ui, sans-serif !important; color: #374151 !important; }
+.sd-compare b { font-weight: 700 !important; color: #111827 !important; }
+.sd-compare span { font-weight: 600 !important; color: #6b7280 !important; }
+.sd-examples { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; }
+
+/* 짧은 표 */
+.sd-table { display: flex; flex-direction: column; margin: 0 0 40px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+.sd-table__row { display: grid; border-top: 1px solid #f3f4f6; align-items: start; }
+.sd-table__head { border-top: 0; background: #f9fafb; }
+.sd-table b, .sd-table p, .sd-table code { margin: 0 !important; padding: 12px 14px; font: 400 13px/20px Pretendard, system-ui, sans-serif !important; color: #374151 !important; }
+.sd-table b { font-weight: 700 !important; color: #111827 !important; }
+.sd-table code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 12px !important; color: #3d4ff5 !important; background: none !important; border: 0 !important; }

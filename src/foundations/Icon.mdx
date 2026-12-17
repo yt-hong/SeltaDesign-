@@ -1,11 +1,12 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Intro, Rules } from '../../.storybook/components';
 import { IconGallery, Flags } from './docs/FoundationBlocks';
 
 <Meta title="Foundations/Icon" />
 
 # Icon
 
-Figma **Foundations › Icon** 페이지의 아이콘 189개예요. 아이콘을 누르면 코드가 복사돼요.
+<Intro>Figma Foundations › Icon 페이지의 아이콘 189개예요. 아이콘을 누르면 코드가 복사돼요.</Intro>
 
 ```tsx
 import { Icon } from './components/Icon/Icon';
@@ -15,9 +16,19 @@ import { Icon } from './components/Icon/Icon';
 <Icon variant="graphics" name="success" size={48} />
 ```
 
-- **line · solid**: 단색. 글자색(`currentColor`)을 따라가니 `color`에 Sementic 토큰을 넣어요. (`caret-ascending` · `caret-descending`은 두 색이라 고정)
-- **graphics**: 여러 색이 들어간 그래픽이라 색이 고정돼요.
-- 크기는 `size`(px)로 바꿔요. 원본은 24.
+## 사용 기준
+
+<Unstyled>
+<Rules items={[
+  'line · solid는 단색이라 글자색(currentColor)을 따라가요. 색은 color에 Sementic 토큰(label/*)을 넣어요.',
+  'graphics는 여러 색이 들어간 그래픽이라 색을 바꾸지 않아요.',
+  '크기는 size(px)로 바꿔요. 원본은 24이고, 컴포넌트 안에서는 컴포넌트가 정한 크기를 따라요.',
+  '아이콘만으로 뜻을 전할 때는 label을 넣어 스크린리더 이름을 줘요.',
+  '아이콘 SVG를 직접 복사해 넣지 않아요. Icon 컴포넌트를 써요.',
+]} />
+</Unstyled>
+
+## 아이콘
 
 <Unstyled><IconGallery /></Unstyled>
 

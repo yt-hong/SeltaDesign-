@@ -1,10 +1,23 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Intro, Rules } from '../../.storybook/components';
 import { RadiusScale } from './docs/FoundationBlocks';
 
 <Meta title="Foundations/Radius" />
 
 # Radius
 
-이름 숫자 = px 값 (`--radius-8` = 8px). Radius는 4배수 규칙의 예외라 자유롭게 써요.
+<Intro>모서리 둥글기 토큰이에요. 이름 숫자가 곧 px 값이에요 (<code>--radius-8</code> = 8px).</Intro>
+
+## 사용 기준
+
+<Unstyled>
+<Rules items={[
+  'Radius는 4배수 규칙의 예외라 6 · 10처럼 자유롭게 써요.',
+  '버튼 · 입력창 6, 메뉴 · 리스트 행 8, 카드 · 모달 12, 배지 · 칩 pill(full)이 기본이에요.',
+  'Radius도 Sementic 층 없이 이 토큰을 바로 써요.',
+]} />
+</Unstyled>
+
+## 토큰
 
 <Unstyled><RadiusScale /></Unstyled>

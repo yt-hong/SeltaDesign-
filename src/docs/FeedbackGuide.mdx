@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Intro } from '../../.storybook/components';
+import { Toast } from '../components/Feedback/Toast';
+import { Snackbar } from '../components/Feedback/Snackbar';
+import { NoticeBanner } from '../components/Feedback/NoticeBanner';
+import { UnderlineButton } from '../components/UnderlineButton/UnderlineButton';
+
+<Meta title="Components/Feedback/고르는 법" />
+
+# Feedback 고르는 법
+
+<Intro>
+  Feedback 컴포넌트는 사용자의 행동 결과나 화면의 상태를 알려 줘요. 네 컴포넌트 모두 화면을 막지 않아요.
+  무엇을 알리는지, 이어서 할 작업이 있는지에 따라 골라요.
+</Intro>
+
+## 어떤 걸 써야 할까요?
+
+위에서부터 차례로 답하고, 처음으로 "예"가 나오는 컴포넌트를 써요.
+
+<div className="sd-steps">
+  <div><b>1</b><span>사용자가 응답하기 전까지 다음으로 넘어가면 안 되나요?</span><code>Modal</code></div>
+  <div><b>2</b><span>해결될 때까지 계속 보여야 하는 상태 · 안내인가요?</span><code>Notice Banner</code></div>
+  <div><b>3</b><span>방금 한 행동에 이어서 할 작업(실행 취소 · 다시 시도)이 있나요?</span><code>Snackbar</code></div>
+  <div><b>4</b><span>방금 한 행동의 결과를 확인만 하면 되나요?</span><code>Toast</code></div>
+  <div><b>5</b><span>아이콘이나 용어에 짧은 설명이 필요한가요?</span><code>Tooltip</code></div>
+</div>
+
+## 한눈에 보기
+
+<div className="sd-compare">
+  <div className="sd-compare__head"><span /> <b>Toast</b><b>Snackbar</b><b>Tooltip</b><b>Notice Banner</b></div>
+  <div><span>알리는 것</span><p>방금 한 행동의 결과</p><p>결과 + 이어서 할 작업</p><p>요소 · 용어의 의미</p><p>화면 · 데이터의 현재 상태</p></div>
+  <div><span>위치</span><p>화면 위 (상단 모서리)</p><p>화면 위 (하단)</p><p>기준 요소 바로 옆</p><p>콘텐츠 안 (관련 영역 위)</p></div>
+  <div><span>사라지는 때</span><p>약 3초 뒤 자동</p><p>동작 · 닫기를 누를 때</p><p>마우스 · 포커스가 빠질 때</p><p>상태가 해결될 때</p></div>
+  <div><span>동작 버튼</span><p>없음</p><p>1개</p><p>없음</p><p>없음</p></div>
+</div>
+
+## 예시
+
+<div className="sd-examples">
+  <Toast message="변경사항이 저장되었습니다." />
+  <Snackbar title="보고서를 삭제했습니다." action={<UnderlineButton>되돌리기</UnderlineButton>} />
+  <NoticeBanner status="cautionary" message="설정을 변경하면 이후 생성되는 케이스부터 적용됩니다." />
+</div>

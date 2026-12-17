@@ -1,9 +1,24 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Intro, Rules } from '../../.storybook/components';
 import { Shadows, Materials } from './docs/FoundationBlocks';
 
 <Meta title="Foundations/Effects" />
 
 # Effects
+
+<Intro>그림자(Shadow)와 그라데이션 면(Material)이에요. 컴포넌트는 정해진 효과만 써요.</Intro>
+
+## 사용 기준
+
+<Unstyled>
+<Rules items={[
+  '입력창 · 버튼 · 카드처럼 살짝 뜬 요소는 shadow-xs예요.',
+  '모달 · 달력 같은 떠 있는 큰 면은 shadow-xl이에요.',
+  '토스트 · 툴팁 · 메뉴처럼 유리 효과가 있는 면은 shadow-glass(배경 블러 포함)예요.',
+  '포커스 링은 shadow-field-active, 오류 포커스는 shadow-field-error예요.',
+  '그림자를 임의로 겹치거나 진하게 바꾸지 않아요.',
+]} />
+</Unstyled>
 
 ## Shadow
 

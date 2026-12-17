@@ -1,19 +1,58 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { Intro, Rules, SimpleTable } from '../../.storybook/components';
 import { SemanticColors, PrimitivePalettes } from './docs/FoundationBlocks';
 
 <Meta title="Foundations/Color" />
 
 # Color
 
-디자인할 때 색은 **Sementic**에서 골라요. 토큰 이름을 누르면 `var(--…)`가 복사돼요.
-Neptune · Tube는 브랜드 테마예요(`data-brand="tube"`).
+<Intro>
+  화면과 컴포넌트에 색을 칠할 때는 Sementic 토큰에서 골라요. 카드의 토큰 이름을 누르면 <code>var(--…)</code>가 복사돼요.
+</Intro>
+
+## 기본 원칙
+
+<Unstyled>
+<Rules items={[
+  '색은 Sementic 토큰(label · surface · background · line · status · brand · interaction)에서만 골라요.',
+  'Table · Button · Field · xai 하이라이트처럼 전용 토큰이 있는 컴포넌트를 만들 때만 Component 토큰을 써요.',
+  '토큰은 이름의 의미대로 써요. 같은 색이라도 용도가 다르면 다른 토큰을 골라요. (흰 바탕은 background/normal, 흰 카드 면은 surface/normal)',
+  'background는 페이지 · 구역의 바탕, surface는 그 위에 올라가는 카드 · 입력창 · 표 헤더 · 배지의 면이에요.',
+  '색 코드(#hex)를 직접 넣지 않아요. 맞는 토큰이 없으면 디자인 시스템 담당과 먼저 협의해요.',
+  'Primitives(팔레트 · alpha)는 화면에 직접 쓰지 않아요. 새 토큰을 만들 때 참조용이에요.',
+]} />
+</Unstyled>
+
+## 어떤 토큰을 고를까
+
+<Unstyled>
+<SimpleTable
+  head={['적용 대상', '그룹', '예시']}
+  rows={[
+    ['글자, 아이콘', 'label/*', '본문 label/normal · 설명 label/alternative · 비활성 label/disabled · 어두운 배경 위 label/inverse'],
+    ['페이지 · 구역 배경', 'background/*', '페이지 background/normal · 보조 구역 background/alternative'],
+    ['어두운 구역 (사이드바 등)', 'background/inverse', '위 글자 label/inverse'],
+    ['팝업 · 모달 뒤 딤', 'background/dimmed', '화면 전체를 덮는 검정 50%'],
+    ['카드 · 칩 · 입력창의 면', 'surface/*', '카드 surface/normal · 표 헤더 surface/alternative · 툴팁 surface/inverse'],
+    ['테두리, 구분선', 'line/*', '입력창 line/normal · 카드 · 구분선 line/neutral'],
+    ['성공 · 주의 · 오류 · 활성', 'status/*', '오류 문구 status/negative · 오류 배경 status/negative-effect'],
+    ['브랜드 강조', 'brand/*', '주요 버튼 brand/primary/normal · 선택된 항목 brand/primary/light'],
+    ['hover · pressed · focus', 'interaction/*', '흰 배경 위 hover interaction/hover'],
+    ['색 배지 · 태그', 'surface/*-tone + label/*-tone', '파랑 배지: surface/blue-tone + label/blue-tone'],
+  ]}
+/>
+</Unstyled>
 
 ## Sementic
+
+브랜드 모드가 다른 토큰은 카드 색이 반으로 나뉘어요. 왼쪽 **Neptune**, 오른쪽 **Tube**예요.
+감싸는 요소에 `data-brand="tube"`를 주면 Tube 색이 돼요.
 
 <Unstyled><SemanticColors /></Unstyled>
 
 ## Primitives
 
-Sementic이 참조하는 원본 팔레트예요. 직접 쓰지 말고 참조용으로 봐요.
+Sementic이 참조하는 원본 팔레트예요. 칸에 마우스를 올리면 값이 보이고, 누르면 복사돼요.
+투명도 색은 `alpha/{원본 색}-{단계}/{투명도%}` 이름이에요 (예: `alpha/gray-800/6` = gray/800의 6%).
 
 <Unstyled><PrimitivePalettes /></Unstyled>

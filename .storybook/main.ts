@@ -32,7 +32,7 @@ export default defineMain({
           'Control', ['Checkbox', 'Radio', 'Radio Card', 'Switch'],
           'Date Picker', ['Date Picker', 'Calendar'],
           'Empty State',
-          'Feedback', ['Toast', 'Snackbar', 'Tooltip', 'Notice Banner'],
+          'Feedback', ['고르는 법', 'Toast', 'Snackbar', 'Tooltip', 'Notice Banner'],
           'Field',
           'Icon',
           'Input', ['Text Input', 'Text Area', 'File Input'],
